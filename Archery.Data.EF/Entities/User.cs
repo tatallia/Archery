@@ -1,7 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Archery.Data.EF.Entities;
 
+[PrimaryKey(nameof(Id))]
 public class User
 {
     #region Public Properties
