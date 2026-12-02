@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Archery.Data.Contract/Archery.Data.Contract.csproj" Id="58736ea1-3bc5-4b22-9a18-9323dc22e4ed" />
+  <Project Path="Archery.Data.EF/Archery.Data.EF.csproj" Id="553df9fc-8d1c-4ee3-87a0-192f5d1da28e" />
+  <Project Path="Archery.Data.Repository.Test/Archery.Data.Repository.Test.csproj" Id="59f0ac49-008c-4537-b5c4-2e0ac63ed4c2" />
+  <Project Path="Archery.Data.Repository/Archery.Data.Repository.csproj" Id="cbdc8c85-5fc7-488e-9287-47fa96d1ce3f" />
+  <Project Path="Archery.Domain.Logic/Archery.Domain.Logic.csproj" Id="ae80367a-d5e1-42fa-83a1-638a9049b690" />
+  <Project Path="Archery.Domain.Model/Archery.Domain.Model.csproj" Id="2895fd2c-286f-43ba-b5bd-febfca5b3c5a" />
+  <Project Path="Archery.Web.API/Archery.Web.API.csproj" />
+</Solution>
