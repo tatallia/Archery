@@ -16,7 +16,8 @@ public static class ServiceCollectionExtensions
         return services.AddDbContext<ArcheryContext>(options =>
             options.UseMySql(
                 connectionString,
-                ServerVersion.AutoDetect(connectionString)));
+                ServerVersion.AutoDetect(connectionString))
+                    .UseSnakeCaseNamingConvention());
     }
 
     #endregion

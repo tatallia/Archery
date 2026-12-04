@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Archery.Domain.Model.Common;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace Archery.Data.EF.Entities;
 
 [PrimaryKey(nameof(Id))]
-public class ArcheryTrail
+public class ArcheryTrail : IAmIdentifiableById
 {
     #region Public Properties
 

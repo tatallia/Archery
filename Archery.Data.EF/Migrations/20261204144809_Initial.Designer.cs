@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Archery.Data.EF.Migrations
 {
     [DbContext(typeof(ArcheryContext))]
-    [Migration("20261204135420_Initial")]
+    [Migration("20261204144809_Initial")]
     partial class Initial
     {
         /// <inheritdoc />

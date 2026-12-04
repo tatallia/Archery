@@ -1,11 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Archery.Domain.Model.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.ComponentModel.DataAnnotations;
 
 namespace Archery.Data.EF.Entities;
 
 [PrimaryKey(nameof(Id))]
-public class Event
+public class Event : IAmIdentifiableById
 {
     #region Public Properties
 

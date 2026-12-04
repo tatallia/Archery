@@ -5,4 +5,8 @@
 		<Nullable>enable</Nullable>
 		<Description>Domain Contract of Archery.</Description>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Archery.Domain.Model\Archery.Domain.Model.csproj" />
+	</ItemGroup>
 </Project>
