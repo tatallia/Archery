@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.ComponentModel.DataAnnotations;
 
 namespace Archery.Data.EF.Entities;
@@ -8,8 +9,7 @@ public class Event
 {
     #region Public Properties
 
-    [Required]
-    public required ArcheryTrail ArcheryTrail { get; set; }
+    public ArcheryTrail? ArcheryTrail { get; set; }
 
     public int ArcheryTrailId { get; set; }
 
@@ -17,7 +17,29 @@ public class Event
 
     public int Id { get; set; }
 
-    public virtual ICollection<UserEvent>? UserEvents { get; set; }
+    [MaxLength(100)]
+    public required string Name { get; set; }
+
+    public ICollection<PlayerEvent>? PlayerEvents { get; set; }
+
+    #endregion
+
+    #region Private Classes
+
+    private sealed class Configuration : IEntityTypeConfiguration<Event>
+    {
+        #region Public Methods
+
+        public void Configure(EntityTypeBuilder<Event> builder)
+        {
+            builder.HasOne(e => e.ArcheryTrail)
+                   .WithMany(t => t.Events)
+                   .HasForeignKey(e => e.ArcheryTrailId)
+                   .OnDelete(DeleteBehavior.Restrict);
+        }
+
+        #endregion
+    }
 
     #endregion
 }

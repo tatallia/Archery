@@ -10,13 +10,8 @@ public static class ServiceCollectionExtensions
 
     public static IServiceCollection AddArcheryContext(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString(nameof(ArcheryContext));
-
-        if (string.IsNullOrWhiteSpace(connectionString))
-        {
-            throw new InvalidOperationException(
-                "Connection string 'ArcheryContext' is missing.");
-        }
+        var connectionString = configuration.GetConnectionString(nameof(ArcheryContext))
+            ?? throw new InvalidOperationException($"Connection string '{nameof(ArcheryContext)}' not found.");
 
         return services.AddDbContext<ArcheryContext>(options =>
             options.UseMySql(

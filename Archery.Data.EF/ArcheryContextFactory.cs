@@ -14,6 +14,7 @@ public sealed class ArcheryContextFactory : IDesignTimeDbContextFactory<ArcheryC
 
         var options = new DbContextOptionsBuilder<ArcheryContext>()
             .UseMySql(connectionString, serverVersion)
+            .UseSnakeCaseNamingConvention()
             .Options;
 
         return new ArcheryContext(options);

@@ -26,140 +26,183 @@ namespace Archery.Data.EF.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AnimalCount")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("animal_count");
 
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("varchar(45)")
+                        .HasColumnName("location");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("varchar(45)")
+                        .HasColumnName("name");
 
                     b.Property<string>("PostalCode")
                         .IsRequired()
-                        .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasMaxLength(5)
+                        .HasColumnType("varchar(5)")
+                        .HasColumnName("postal_code");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_archery_trail");
 
-                    b.ToTable("ArcheryTrails");
+                    b.ToTable("archery_trail", (string)null);
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.Event", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("ArcheryTrailId")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("archery_trail_id");
 
                     b.Property<DateTime>("Date")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("date");
 
-                    b.HasKey("Id");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("name");
 
-                    b.HasIndex("ArcheryTrailId");
+                    b.HasKey("Id")
+                        .HasName("pk_event");
 
-                    b.ToTable("Events");
+                    b.HasIndex("ArcheryTrailId")
+                        .HasDatabaseName("ix_event_archery_trail_id");
+
+                    b.ToTable("event", (string)null);
                 });
 
-            modelBuilder.Entity("Archery.Data.EF.Entities.Target", b =>
+            modelBuilder.Entity("Archery.Data.EF.Entities.Player", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Number")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Points")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UserEventId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserEventId", "Number")
-                        .IsUnique();
-
-                    b.ToTable("Targets");
-                });
-
-            modelBuilder.Entity("Archery.Data.EF.Entities.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasMaxLength(128)
-                        .HasColumnType("varchar(128)");
+                        .HasColumnType("varchar(128)")
+                        .HasColumnName("email");
 
-                    b.Property<string>("Firstname")
+                    b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("varchar(45)")
+                        .HasColumnName("first_name");
 
-                    b.Property<string>("Lastname")
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("varchar(45)")
+                        .HasColumnName("last_name");
 
-                    b.Property<string>("Nickname")
+                    b.Property<string>("NickName")
                         .IsRequired()
                         .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("varchar(45)")
+                        .HasColumnName("nick_name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_player");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ix_player_email");
 
-                    b.HasIndex("Nickname")
-                        .IsUnique();
+                    b.HasIndex("NickName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_player_nick_name");
 
-                    b.ToTable("Users");
+                    b.ToTable("player", (string)null);
                 });
 
-            modelBuilder.Entity("Archery.Data.EF.Entities.UserEvent", b =>
+            modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("EventId")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("event_id");
 
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_player_event");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("EventId")
+                        .HasDatabaseName("ix_player_event_event_id");
 
-                    b.HasIndex("UserId", "EventId")
-                        .IsUnique();
+                    b.HasIndex("PlayerId", "EventId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_player_event_player_id_event_id");
 
-                    b.ToTable("UserEvents");
+                    b.ToTable("player_event", (string)null);
+                });
+
+            modelBuilder.Entity("Archery.Data.EF.Entities.Score", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnimalNumber")
+                        .HasColumnType("int")
+                        .HasColumnName("animal_number");
+
+                    b.Property<int>("PlayerEventId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_event_id");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int")
+                        .HasColumnName("points");
+
+                    b.HasKey("Id")
+                        .HasName("pk_score");
+
+                    b.HasIndex("PlayerEventId", "AnimalNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_score_player_event_id_animal_number");
+
+                    b.ToTable("score", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Target_Points", "Points IN (0, 4, 6, 8, 10, 12, 14, 16, 18, 20)");
+                        });
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.Event", b =>
@@ -168,38 +211,43 @@ namespace Archery.Data.EF.Migrations
                         .WithMany("Events")
                         .HasForeignKey("ArcheryTrailId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_event_archery_trail_archery_trail_id");
 
                     b.Navigation("ArcheryTrail");
                 });
 
-            modelBuilder.Entity("Archery.Data.EF.Entities.Target", b =>
-                {
-                    b.HasOne("Archery.Data.EF.Entities.UserEvent", "UserEvent")
-                        .WithMany("Targets")
-                        .HasForeignKey("UserEventId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("UserEvent");
-                });
-
-            modelBuilder.Entity("Archery.Data.EF.Entities.UserEvent", b =>
+            modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
                 {
                     b.HasOne("Archery.Data.EF.Entities.Event", "Event")
-                        .WithMany("UserEvents")
+                        .WithMany("PlayerEvents")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_player_event_event_event_id");
 
-                    b.HasOne("Archery.Data.EF.Entities.User", "User")
-                        .WithMany("UserEvents")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("Archery.Data.EF.Entities.Player", "Player")
+                        .WithMany("PlayerEvents")
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_player_event_player_player_id");
 
                     b.Navigation("Event");
 
-                    b.Navigation("User");
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("Archery.Data.EF.Entities.Score", b =>
+                {
+                    b.HasOne("Archery.Data.EF.Entities.PlayerEvent", "PlayerEvent")
+                        .WithMany("Targets")
+                        .HasForeignKey("PlayerEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_score_player_event_player_event_id");
+
+                    b.Navigation("PlayerEvent");
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.ArcheryTrail", b =>
@@ -209,15 +257,15 @@ namespace Archery.Data.EF.Migrations
 
             modelBuilder.Entity("Archery.Data.EF.Entities.Event", b =>
                 {
-                    b.Navigation("UserEvents");
+                    b.Navigation("PlayerEvents");
                 });
 
-            modelBuilder.Entity("Archery.Data.EF.Entities.User", b =>
+            modelBuilder.Entity("Archery.Data.EF.Entities.Player", b =>
                 {
-                    b.Navigation("UserEvents");
+                    b.Navigation("PlayerEvents");
                 });
 
-            modelBuilder.Entity("Archery.Data.EF.Entities.UserEvent", b =>
+            modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
                 {
                     b.Navigation("Targets");
                 });
