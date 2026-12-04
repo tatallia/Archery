@@ -4,7 +4,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IsPackable>false</IsPackable>
-		<Description>Unit Tests of Archery.Data.Repository.</Description>
+		<Description>MySQL integration tests of Archery.Data.Repository.</Description>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -20,5 +20,10 @@
 
 	<ItemGroup>
 		<Using Include="Xunit" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\Archery.Data.EF\SQL\Testdata.sql" Link="SQL\Testdata.sql" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="testsettings.json" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 </Project>
