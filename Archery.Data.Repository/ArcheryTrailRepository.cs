@@ -24,7 +24,7 @@ public class ArcheryTrailRepository(ArcheryContext context) : IArcheryTrailRepos
 
     #region Public Methods
 
-    public async Task<ArcheryTrailChangeable> Create(ArcheryTrailAddable trail, CancellationToken cancellationToken = default)
+    public async Task<ArcheryTrailChangeable> AddAsync(ArcheryTrailAddable trail, CancellationToken cancellationToken = default)
     {
         var entity = new ArcheryTrail
         {
@@ -47,7 +47,7 @@ public class ArcheryTrailRepository(ArcheryContext context) : IArcheryTrailRepos
         };
     }
 
-    public async Task Delete(int id, CancellationToken cancellationToken)
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken)
     {
         var entity = await context.ArcheryTrails.FirstOrDefaultAsync(trail => trail.Id == id, cancellationToken)
             ?? throw new KeyNotFoundException($"Archery Trail with id {id} was not found.");
@@ -61,21 +61,21 @@ public class ArcheryTrailRepository(ArcheryContext context) : IArcheryTrailRepos
         await context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<ArcheryTrailChangeable>> LoadAll(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<ArcheryTrailChangeable>> GetAllAsync(CancellationToken cancellationToken)
         => await context
             .ArcheryTrails
             .AsNoTracking()
             .Select(ToModel)
             .ToListAsync(cancellationToken);
 
-    public async Task<ArcheryTrailChangeable?> LoadByPrimaryKey(int id, CancellationToken cancellationToken)
+    public async Task<ArcheryTrailChangeable?> GetByIdAsync(int id, CancellationToken cancellationToken)
         => await context
             .ArcheryTrails
             .AsNoTracking()
             .Select(ToModel)
             .FirstOrDefaultAsync(trail => trail.Id == id, cancellationToken);
 
-    public async Task<ArcheryTrailChangeable> Update(ArcheryTrailChangeable trail, CancellationToken cancellationToken)
+    public async Task<ArcheryTrailChangeable> UpdateAsync(ArcheryTrailChangeable trail, CancellationToken cancellationToken)
     {
         var existingEntity = await context.ArcheryTrails.FirstOrDefaultAsync(t => t.Id == trail.Id, cancellationToken)
             ?? throw new KeyNotFoundException($"Archery Trail with id {trail.Id} could not be updated, due to it was not found.");

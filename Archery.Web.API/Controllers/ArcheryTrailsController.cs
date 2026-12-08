@@ -11,12 +11,23 @@ public class ArcheryTrailsController(IArcheryTrailService service) : ControllerB
 {
     #region Public Methods
 
+    [HttpPost]
+    public async Task<ActionResult<ArcheryTrailChangeable>> CreateArcheryTrail(ArcheryTrailAddable trail, CancellationToken cancellationToken)
+    {
+        var created = await service.CreateArcheryTrailAsync(trail, cancellationToken);
+
+        return CreatedAtAction(
+            nameof(GetArcheryTrail),
+            new { id = created.Id },
+            created);
+    }
+
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteArcheryTrail([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
     {
         try
         {
-            await service.Delete(id, cancellationToken);
+            await service.DeleteArcheryTrailAsync(id, cancellationToken);
         }
         catch (InvalidOperationException ex)
         {
@@ -31,9 +42,9 @@ public class ArcheryTrailsController(IArcheryTrailService service) : ControllerB
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ArcheryTrailChangeable>> GetArcheryTrailById([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<ArcheryTrailChangeable>> GetArcheryTrail([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
     {
-        var trail = await service.LoadByPrimaryKey(id, cancellationToken);
+        var trail = await service.GetArcheryTrailByIdAsync(id, cancellationToken);
         return trail is null
             ? NotFound($"Archery Trail with id {id} was not found.")
             : Ok(trail);
@@ -41,21 +52,10 @@ public class ArcheryTrailsController(IArcheryTrailService service) : ControllerB
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<ArcheryTrailChangeable>>> GetArcheryTrails(CancellationToken cancellationToken)
-        => Ok(await service.LoadAll(cancellationToken));
-
-    [HttpPost]
-    public async Task<ActionResult<ArcheryTrailChangeable>> PostArcheryTrail(ArcheryTrailAddable trail, CancellationToken cancellationToken)
-    {
-        var created = await service.Create(trail, cancellationToken);
-
-        return CreatedAtAction(
-            nameof(GetArcheryTrailById),
-            new { id = created.Id },
-            created);
-    }
+        => Ok(await service.GetAllArcheryTrailsAsync(cancellationToken));
 
     [HttpPut("{id:int}")]
-    public async Task<ActionResult<ArcheryTrailChangeable>> PutArcheryTrails([Range(1, int.MaxValue)] int id, ArcheryTrailChangeable trail, CancellationToken cancellationToken)
+    public async Task<ActionResult<ArcheryTrailChangeable>> UpdateArcheryTrail([Range(1, int.MaxValue)] int id, ArcheryTrailChangeable trail, CancellationToken cancellationToken)
     {
         if (id != trail.Id)
         {
@@ -65,7 +65,7 @@ public class ArcheryTrailsController(IArcheryTrailService service) : ControllerB
 
         try
         {
-            var result = await service.Update(trail, cancellationToken);
+            var result = await service.UpdateArcheryTrailAsync(trail, cancellationToken);
             return Ok(result);
         }
         catch (KeyNotFoundException ex)

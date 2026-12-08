@@ -6,15 +6,15 @@ public interface IArcheryTrailRepository
 {
     #region Public Methods
 
-    Task<ArcheryTrailChangeable> Create(ArcheryTrailAddable trail, CancellationToken cancellationToken);
+    Task<ArcheryTrailChangeable> AddAsync(ArcheryTrailAddable trail, CancellationToken cancellationToken);
 
-    Task Delete(int id, CancellationToken cancellationToken);
+    Task DeleteAsync(int id, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<ArcheryTrailChangeable>> LoadAll(CancellationToken cancellationToken);
+    Task<IReadOnlyList<ArcheryTrailChangeable>> GetAllAsync(CancellationToken cancellationToken);
 
-    Task<ArcheryTrailChangeable?> LoadByPrimaryKey(int id, CancellationToken cancellationToken);
+    Task<ArcheryTrailChangeable?> GetByIdAsync(int id, CancellationToken cancellationToken);
 
-    Task<ArcheryTrailChangeable> Update(ArcheryTrailChangeable trail, CancellationToken cancellationToken);
+    Task<ArcheryTrailChangeable> UpdateAsync(ArcheryTrailChangeable trail, CancellationToken cancellationToken);
 
     #endregion
 }

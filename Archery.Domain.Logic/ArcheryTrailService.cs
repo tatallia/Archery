@@ -8,20 +8,20 @@ public class ArcheryTrailService(IArcheryTrailRepository repository) : IArcheryT
 {
     #region Public Methods
 
-    public Task<ArcheryTrailChangeable> Create(ArcheryTrailAddable trail, CancellationToken cancellationToken)
-        => repository.Create(trail, cancellationToken);
+    public Task<ArcheryTrailChangeable> CreateArcheryTrailAsync(ArcheryTrailAddable trail, CancellationToken cancellationToken)
+        => repository.AddAsync(trail, cancellationToken);
 
-    public Task Delete(int id, CancellationToken cancellationToken)
-        => repository.Delete(id, cancellationToken);
+    public Task DeleteArcheryTrailAsync(int id, CancellationToken cancellationToken)
+        => repository.DeleteAsync(id, cancellationToken);
 
-    public Task<IReadOnlyList<ArcheryTrailChangeable>> LoadAll(CancellationToken cancellationToken)
-        => repository.LoadAll(cancellationToken);
+    public Task<IReadOnlyList<ArcheryTrailChangeable>> GetAllArcheryTrailsAsync(CancellationToken cancellationToken)
+        => repository.GetAllAsync(cancellationToken);
 
-    public Task<ArcheryTrailChangeable?> LoadByPrimaryKey(int id, CancellationToken cancellationToken)
-        => repository.LoadByPrimaryKey(id, cancellationToken);
+    public Task<ArcheryTrailChangeable?> GetArcheryTrailByIdAsync(int id, CancellationToken cancellationToken)
+        => repository.GetByIdAsync(id, cancellationToken);
 
-    public Task<ArcheryTrailChangeable> Update(ArcheryTrailChangeable trail, CancellationToken cancellationToken)
-        => repository.Update(trail, cancellationToken);
+    public Task<ArcheryTrailChangeable> UpdateArcheryTrailAsync(ArcheryTrailChangeable trail, CancellationToken cancellationToken)
+        => repository.UpdateAsync(trail, cancellationToken);
 
     #endregion
 }
