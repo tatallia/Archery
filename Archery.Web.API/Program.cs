@@ -1,3 +1,7 @@
+using Archery.Data.EF.Extensions;
+using Archery.Data.Repository.Extensions;
+using Archery.Domain.Logic.Extensions;
+
 namespace Archery.Web.API;
 
 public static class Program
@@ -11,6 +15,9 @@ public static class Program
         // Add services to the container.
         builder.Services.AddAuthorization();
         builder.Services.AddControllers();
+        builder.Services.AddArcheryContext(builder.Configuration);
+        builder.Services.AddRepositories();
+        builder.Services.AddServices();
 
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
