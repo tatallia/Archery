@@ -18,8 +18,6 @@ public class Player : IAmIdentifiableById
 
     public int Id { get; set; }
 
-    public bool IsDeleted { get; set; }
-
     [MaxLength(45)]
     public required string LastName { get; set; }
 

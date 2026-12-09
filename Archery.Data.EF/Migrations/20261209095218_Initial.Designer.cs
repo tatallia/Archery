@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Archery.Data.EF.Migrations
 {
     [DbContext(typeof(ArcheryContext))]
-    [Migration("20261209082349_Initial")]
+    [Migration("20261209095218_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -113,10 +113,6 @@ namespace Archery.Data.EF.Migrations
                         .HasMaxLength(45)
                         .HasColumnType("varchar(45)")
                         .HasColumnName("first_name");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("tinyint(1)")
-                        .HasColumnName("is_deleted");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -232,7 +228,7 @@ namespace Archery.Data.EF.Migrations
                     b.HasOne("Archery.Data.EF.Entities.Player", "Player")
                         .WithMany("PlayerEvents")
                         .HasForeignKey("PlayerId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_player_event_player_player_id");
 

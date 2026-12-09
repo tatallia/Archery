@@ -27,14 +27,14 @@ SET FOREIGN_KEY_CHECKS = 1;
 --    Id 6: hat noch an keinem Event teilgenommen
 --    Id 7: geloeschter Spieler (anonymisiert, is_deleted = 1)
 -- ------------------------------------------------------------
-INSERT INTO player (id, email, first_name, is_deleted, last_name, nick_name) VALUES
-(1, 'anna.huber@example.com',     'Anna',    0, 'Huber',   'RobinH'),
-(2, 'max.mayer@example.com',      'Max',     0, 'Mayer',   'Eagle'),
-(3, 'lisa.gruber@example.com',    'Lisa',    0, 'Gruber',  'Lisl'),
-(4, 'tobias.wagner@example.com',  'Tobias',  0, 'Wagner',  'Hawkeye'),
-(5, 'sophie.bauer@example.com',   'Sophie',  0, 'Bauer',   'Sniper'),
-(6, NULL,                         'Jonas',   0, 'Pichler', 'Jo'),
-(7, NULL,                         'unknown', 1, 'unknown', 'ArcheryHunter');
+INSERT INTO player (id, email, first_name, last_name, nick_name) VALUES
+(1, 'anna.huber@example.com',     'Anna', 'Huber',   'RobinH'),
+(2, 'max.mayer@example.com',      'Max', 'Mayer',   'Eagle'),
+(3, 'lisa.gruber@example.com',    'Lisa',  'Gruber',  'Lisl'),
+(4, 'tobias.wagner@example.com',  'Tobias', 'Wagner',  'Hawkeye'),
+(5, 'sophie.bauer@example.com',   'Sophie', 'Bauer',   'Sniper'),
+(6, NULL,                         'Jonas', 'Pichler', 'Jo'),
+(7, NULL,                         'Erich', 'Hauser', 'ArcheryHunter');
 
 -- ------------------------------------------------------------
 -- 2) Bogenparcours (10 Stueck)

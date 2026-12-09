@@ -45,7 +45,6 @@ namespace Archery.Data.EF.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     first_name = table.Column<string>(type: "varchar(45)", maxLength: 45, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    is_deleted = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     last_name = table.Column<string>(type: "varchar(45)", maxLength: 45, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     nick_name = table.Column<string>(type: "varchar(45)", maxLength: 45, nullable: false)
@@ -103,7 +102,7 @@ namespace Archery.Data.EF.Migrations
                         column: x => x.player_id,
                         principalTable: "player",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 

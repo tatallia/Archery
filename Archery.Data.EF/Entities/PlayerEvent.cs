@@ -34,7 +34,7 @@ public class PlayerEvent : IAmIdentifiableById
             builder.HasOne(pe => pe.Player)
                    .WithMany(p => p.PlayerEvents)
                    .HasForeignKey(pe => pe.PlayerId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(pe => pe.Event)
                    .WithMany(p => p.PlayerEvents)

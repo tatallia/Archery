@@ -111,10 +111,6 @@ namespace Archery.Data.EF.Migrations
                         .HasColumnType("varchar(45)")
                         .HasColumnName("first_name");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("tinyint(1)")
-                        .HasColumnName("is_deleted");
-
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(45)
@@ -229,7 +225,7 @@ namespace Archery.Data.EF.Migrations
                     b.HasOne("Archery.Data.EF.Entities.Player", "Player")
                         .WithMany("PlayerEvents")
                         .HasForeignKey("PlayerId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_player_event_player_player_id");
 
