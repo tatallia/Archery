@@ -241,7 +241,7 @@ namespace Archery.Data.EF.Migrations
             modelBuilder.Entity("Archery.Data.EF.Entities.Score", b =>
                 {
                     b.HasOne("Archery.Data.EF.Entities.PlayerEvent", "PlayerEvent")
-                        .WithMany("Targets")
+                        .WithMany("Scores")
                         .HasForeignKey("PlayerEventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -267,7 +267,7 @@ namespace Archery.Data.EF.Migrations
 
             modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
                 {
-                    b.Navigation("Targets");
+                    b.Navigation("Scores");
                 });
 #pragma warning restore 612, 618
         }

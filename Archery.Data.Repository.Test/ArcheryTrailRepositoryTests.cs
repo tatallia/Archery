@@ -86,7 +86,7 @@ public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
         await AssertOriginalTrailsAsync();
         Assert.Equal(2, await Context.Events.CountAsync());
         Assert.Equal(9, await Context.PlayerEvents.CountAsync());
-        Assert.Equal(246, await Context.Targets.CountAsync());
+        Assert.Equal(246, await Context.Scores.CountAsync());
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
         Assert.Equal(7, await Context.Players.CountAsync());
         Assert.Equal(2, await Context.Events.CountAsync());
         Assert.Equal(9, await Context.PlayerEvents.CountAsync());
-        Assert.Equal(246, await Context.Targets.CountAsync());
+        Assert.Equal(246, await Context.Scores.CountAsync());
     }
 
     public async Task InitializeAsync()

@@ -19,7 +19,7 @@ public class PlayerEvent : IAmIdentifiableById
 
     public int PlayerId { get; set; }
 
-    public ICollection<Score>? Targets { get; set; }
+    public ICollection<Score>? Scores { get; set; }
 
     #endregion
 

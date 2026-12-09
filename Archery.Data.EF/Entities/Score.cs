@@ -30,7 +30,7 @@ public class Score : IAmIdentifiableById
         public void Configure(EntityTypeBuilder<Score> builder)
         {
             builder.HasOne(t => t.PlayerEvent)
-                   .WithMany(pe => pe.Targets)
+                   .WithMany(pe => pe.Scores)
                    .HasForeignKey(t => t.PlayerEventId)
                    .OnDelete(DeleteBehavior.Cascade);
 

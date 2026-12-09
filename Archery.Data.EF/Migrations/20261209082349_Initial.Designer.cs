@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Archery.Data.EF.Migrations
 {
     [DbContext(typeof(ArcheryContext))]
-    [Migration("20261204144809_Initial")]
+    [Migration("20261209082349_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -244,7 +244,7 @@ namespace Archery.Data.EF.Migrations
             modelBuilder.Entity("Archery.Data.EF.Entities.Score", b =>
                 {
                     b.HasOne("Archery.Data.EF.Entities.PlayerEvent", "PlayerEvent")
-                        .WithMany("Targets")
+                        .WithMany("Scores")
                         .HasForeignKey("PlayerEventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -270,7 +270,7 @@ namespace Archery.Data.EF.Migrations
 
             modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
                 {
-                    b.Navigation("Targets");
+                    b.Navigation("Scores");
                 });
 #pragma warning restore 612, 618
         }
