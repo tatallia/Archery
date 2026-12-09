@@ -19,6 +19,10 @@ public class EventsController(IEventService service) : ControllerBase
             var created = await service.CreateEventAsync(eventToAdd, cancellationToken);
             return CreatedAtAction(nameof(GetEvent), new { id = created.Id }, created);
         }
+        catch (NullReferenceException ex)
+        {
+            return Problem(ex.Message, statusCode: StatusCodes.Status412PreconditionFailed);
+        }
         catch (InvalidOperationException ex)
         {
             return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict);
@@ -45,7 +49,7 @@ public class EventsController(IEventService service) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<EventDetail>> GetEvent([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<EventFull>> GetEvent([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
     {
         var eventEntity = await service.GetEventByIdAsync(id, cancellationToken);
         return eventEntity is null

@@ -11,6 +11,9 @@ public class ScoreService(IScoreRepository repository) : IScoreService
     public Task<ScoreChangeable> CreateScoreAsync(ScoreAddable score, CancellationToken cancellationToken)
         => repository.AddAsync(score, cancellationToken);
 
+    public Task CreateScoresForEventAsync(int eventId, EventScoresAddable eventScores, CancellationToken cancellationToken)
+        => repository.AddForEventAsync(eventId, eventScores, cancellationToken);
+
     public Task DeleteScoreAsync(int id, CancellationToken cancellationToken)
         => repository.DeleteAsync(id, cancellationToken);
 

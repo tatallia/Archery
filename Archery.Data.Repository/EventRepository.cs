@@ -3,7 +3,7 @@ using Archery.Data.EF;
 using Archery.Data.EF.Entities;
 using Archery.Domain.Model.ArcheryTrail;
 using Archery.Domain.Model.Event;
-using Archery.Domain.Model.Player;
+using Archery.Domain.Model.PlayerEvent;
 using Microsoft.EntityFrameworkCore;
 using MySqlConnector;
 using System.Linq.Expressions;
@@ -27,6 +27,10 @@ public class EventRepository(ArcheryContext context) : IEventRepository
 
     public async Task<EventChangeable> AddAsync(EventAddable eventToAdd, CancellationToken cancellationToken)
     {
+        if (eventToAdd.ArcheryTrail is null)
+        {
+            throw new NullReferenceException("Archery Trail is not set to an instance.");
+        }
         if (!eventToAdd.Players.Any())
         {
             throw new InvalidOperationException("An event can only be created with players. Ensure to assign some players first.");
@@ -77,14 +81,7 @@ public class EventRepository(ArcheryContext context) : IEventRepository
         {
             Id = entity.Id,
             Date = entity.Date,
-            Name = entity.Name,
-            Players = players.Select(p => new PlayerAddable
-            {
-                FirstName = p.FirstName,
-                LastName = p.LastName,
-                NickName = p.NickName,
-                Email = p.Email
-            })
+            Name = entity.Name
         };
     }
 
@@ -104,14 +101,14 @@ public class EventRepository(ArcheryContext context) : IEventRepository
             .Select(ToModel)
             .ToListAsync(cancellationToken);
 
-    public async Task<EventDetail?> GetByIdAsync(int id, CancellationToken cancellationToken)
+    public async Task<EventFull?> GetByIdAsync(int id, CancellationToken cancellationToken)
         => await context.Events
             .AsNoTracking()
             .Include(e => e.ArcheryTrail)
             .Include(e => e.PlayerEvents!)
                 .ThenInclude(pe => pe.Player)
             .Where(eventEntity => eventEntity.Id == id)
-            .Select(eventEntity => new EventDetail
+            .Select(eventEntity => new EventFull
             {
                 Id = eventEntity.Id,
                 Name = eventEntity.Name,
@@ -127,8 +124,9 @@ public class EventRepository(ArcheryContext context) : IEventRepository
                 },
 
                 Players = eventEntity.PlayerEvents!
-                    .Select(playerEvent => new PlayerChangeable
+                    .Select(playerEvent => new EventPlayer
                     {
+                        PlayerEventId = playerEvent.Id,
                         Id = playerEvent.Player!.Id,
                         NickName = playerEvent.Player!.NickName,
                         FirstName = playerEvent.Player!.FirstName,

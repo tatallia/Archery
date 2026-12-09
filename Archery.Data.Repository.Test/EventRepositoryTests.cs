@@ -28,6 +28,56 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
     #region Public Methods
 
     [Fact]
+    public async Task Create_DatabaseError_RollsBackTrailPlayersAndEvent()
+    {
+        await Context.Database.OpenConnectionAsync();
+        await Context.Database.ExecuteSqlRawAsync("SET SESSION sql_mode = 'STRICT_ALL_TABLES';");
+        var input = CreateEventInput();
+        input.Name = new string('x', 101);
+        input.Players = [new PlayerAddable { FirstName = "New", LastName = "Player", NickName = "NewPlayer" }];
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => Repository.AddAsync(input, CancellationToken.None));
+
+        await AssertOriginalEventsAsync();
+        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
+        Assert.Equal(7, await Context.Players.CountAsync());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Create_DuplicatePlayersInRequest_ThrowsAndRollsBack(bool sameNickname)
+    {
+        var input = CreateEventInput();
+        input.Players =
+        [
+            new PlayerAddable { FirstName = "First", LastName = "Player", NickName = "Unique1", Email = "unique1@example.com" },
+            new PlayerAddable { FirstName = "Second", LastName = "Player", NickName = sameNickname ? "Unique1" : "Unique2", Email = sameNickname ? "unique2@example.com" : "unique1@example.com" }
+        ];
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Repository.AddAsync(input, CancellationToken.None));
+
+        await AssertOriginalEventsAsync();
+        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
+        Assert.Equal(7, await Context.Players.CountAsync());
+    }
+
+    [Theory]
+    [InlineData("RobinH", "new@example.com")]
+    [InlineData("NewPlayer", "anna.huber@example.com")]
+    public async Task Create_ExistingPlayerNicknameOrEmail_ThrowsAndRollsBack(string nickName, string email)
+    {
+        var input = CreateEventInput();
+        input.Players = [new PlayerAddable { FirstName = "New", LastName = "Player", NickName = nickName, Email = email }];
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Repository.AddAsync(input, CancellationToken.None));
+
+        await AssertOriginalEventsAsync();
+        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
+        Assert.Equal(7, await Context.Players.CountAsync());
+    }
+
+    [Fact]
     public async Task Create_WithoutPlayers_ThrowsAndLeavesDataUnchanged()
     {
         var input = CreateEventInput();
@@ -55,8 +105,6 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
 
         Assert.True(created.Id > 2);
         Assert.Equal((input.Date, input.Name), (created.Date, created.Name));
-        Assert.Equal(input.Players.OrderBy(item => item.NickName).Select(item => (item.FirstName, item.LastName, item.NickName, item.Email)),
-            created.Players.OrderBy(item => item.NickName).Select(item => (item.FirstName, item.LastName, item.NickName, item.Email)));
         Context.ChangeTracker.Clear();
 
         var persistedEvent = await Context.Events.AsNoTracking().SingleAsync(item => item.Id == created.Id);
@@ -77,56 +125,6 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
         Assert.Equal(11, await Context.ArcheryTrails.CountAsync());
         Assert.Equal(10, await Context.Players.CountAsync());
         Assert.Equal(12, await Context.PlayerEvents.CountAsync());
-    }
-
-    [Fact]
-    public async Task Create_DatabaseError_RollsBackTrailPlayersAndEvent()
-    {
-        await Context.Database.OpenConnectionAsync();
-        await Context.Database.ExecuteSqlRawAsync("SET SESSION sql_mode = 'STRICT_ALL_TABLES';");
-        var input = CreateEventInput();
-        input.Name = new string('x', 101);
-        input.Players = [new PlayerAddable { FirstName = "New", LastName = "Player", NickName = "NewPlayer" }];
-
-        await Assert.ThrowsAsync<DbUpdateException>(() => Repository.AddAsync(input, CancellationToken.None));
-
-        await AssertOriginalEventsAsync();
-        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
-        Assert.Equal(7, await Context.Players.CountAsync());
-    }
-
-    [Theory]
-    [InlineData("RobinH", "new@example.com")]
-    [InlineData("NewPlayer", "anna.huber@example.com")]
-    public async Task Create_ExistingPlayerNicknameOrEmail_ThrowsAndRollsBack(string nickName, string email)
-    {
-        var input = CreateEventInput();
-        input.Players = [new PlayerAddable { FirstName = "New", LastName = "Player", NickName = nickName, Email = email }];
-
-        await Assert.ThrowsAsync<InvalidOperationException>(() => Repository.AddAsync(input, CancellationToken.None));
-
-        await AssertOriginalEventsAsync();
-        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
-        Assert.Equal(7, await Context.Players.CountAsync());
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task Create_DuplicatePlayersInRequest_ThrowsAndRollsBack(bool sameNickname)
-    {
-        var input = CreateEventInput();
-        input.Players =
-        [
-            new PlayerAddable { FirstName = "First", LastName = "Player", NickName = "Unique1", Email = "unique1@example.com" },
-            new PlayerAddable { FirstName = "Second", LastName = "Player", NickName = sameNickname ? "Unique1" : "Unique2", Email = sameNickname ? "unique2@example.com" : "unique1@example.com" }
-        ];
-
-        await Assert.ThrowsAsync<InvalidOperationException>(() => Repository.AddAsync(input, CancellationToken.None));
-
-        await AssertOriginalEventsAsync();
-        Assert.Equal(10, await Context.ArcheryTrails.CountAsync());
-        Assert.Equal(7, await Context.Players.CountAsync());
     }
 
     [Fact]

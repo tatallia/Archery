@@ -12,7 +12,7 @@ public interface IEventService
 
     Task<IReadOnlyList<EventChangeable>> GetAllEventsAsync(CancellationToken cancellationToken);
 
-    Task<EventDetail?> GetEventByIdAsync(int id, CancellationToken cancellationToken);
+    Task<EventFull?> GetEventByIdAsync(int id, CancellationToken cancellationToken);
 
     Task<EventChangeable> UpdateEventAsync(EventChangeable eventToUpdate, CancellationToken cancellationToken);
 

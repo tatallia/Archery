@@ -29,6 +29,29 @@ public class ScoresController(IScoreService service) : ControllerBase
         }
     }
 
+    [HttpPost("event/{eventId:int}")]
+    public async Task<IActionResult> CreateScoresForEvent(
+        [Range(1, int.MaxValue)] int eventId, EventScoresAddable eventScores, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await service.CreateScoresForEventAsync(eventId, eventScores, cancellationToken);
+            return NoContent();
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict);
+        }
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteScore([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
     {

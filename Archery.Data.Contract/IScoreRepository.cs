@@ -8,6 +8,8 @@ public interface IScoreRepository
 
     Task<ScoreChangeable> AddAsync(ScoreAddable score, CancellationToken cancellationToken);
 
+    Task AddForEventAsync(int eventId, EventScoresAddable eventScores, CancellationToken cancellationToken);
+
     Task DeleteAsync(int id, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<ScoreChangeable>> GetByEventIdAsync(int eventId, CancellationToken cancellationToken);
