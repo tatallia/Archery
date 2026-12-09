@@ -8,12 +8,16 @@ namespace Archery.Data.Repository;
 
 public class StatisticsRepository(ArcheryContext context) : IStatisticsRepository
 {
+    #region Public Methods
+
     public async Task<EventStatistics?> GetEventStatisticsAsync(int eventId, CancellationToken cancellationToken)
     {
         var eventEntity = await context.Events.AsNoTracking()
             .Include(item => item.ArcheryTrail)
-            .Include(item => item.PlayerEvents!).ThenInclude(item => item.Player)
-            .Include(item => item.PlayerEvents!).ThenInclude(item => item.Scores)
+            .Include(item => item.PlayerEvents!)
+                .ThenInclude(item => item.Player)
+            .Include(item => item.PlayerEvents!)
+                .ThenInclude(item => item.Scores)
             .AsSplitQuery()
             .FirstOrDefaultAsync(item => item.Id == eventId, cancellationToken);
 
@@ -23,10 +27,20 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         }
 
         var participants = (eventEntity.PlayerEvents ?? []).ToArray();
-        var allScores = participants.SelectMany(item => item.Scores ?? []).ToArray();
-        var playerStatistics = participants.Select(ToEventPlayerStatistics)
-            .OrderByDescending(item => item.TotalPoints).ThenBy(item => item.PlayerId).ToArray();
-        var scoredPlayers = playerStatistics.Where(item => item.ScoredRounds > 0).ToArray();
+        var allScores = participants
+            .SelectMany(item => item.Scores ?? [])
+            .ToArray();
+
+        var playerStatistics = participants
+            .Select(ToEventPlayerStatistics)
+            .OrderByDescending(item => item.TotalPoints)
+            .ThenBy(item => item.PlayerId)
+            .ToArray();
+
+        var scoredPlayers = playerStatistics
+            .Where(item => item.ScoredRounds > 0)
+            .ToArray();
+
         var highestScore = scoredPlayers.Length > 0 ? scoredPlayers.Max(item => item.TotalPoints) : (int?)null;
         var totalRounds = checked(eventEntity.ArcheryTrail!.AnimalCount * participants.Length);
         var arrowCount = allScores.Sum(item => GetArrowCount(item.Points));
@@ -52,8 +66,11 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
     public async Task<PlayerStatistics?> GetPlayerStatisticsAsync(int playerId, CancellationToken cancellationToken)
     {
         var player = await context.Players.AsNoTracking()
-            .Include(item => item.PlayerEvents!).ThenInclude(item => item.Scores)
-            .Include(item => item.PlayerEvents!).ThenInclude(item => item.Event!).ThenInclude(item => item.ArcheryTrail)
+            .Include(item => item.PlayerEvents!)
+                .ThenInclude(item => item.Scores)
+            .Include(item => item.PlayerEvents!)
+                .ThenInclude(item => item.Event!)
+                .ThenInclude(item => item.ArcheryTrail)
             .AsSplitQuery()
             .FirstOrDefaultAsync(item => item.Id == playerId, cancellationToken);
 
@@ -63,9 +80,16 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         }
 
         var participations = (player.PlayerEvents ?? []).ToArray();
-        var allScores = participations.SelectMany(item => item.Scores ?? []).ToArray();
-        var events = participations.Select(ToPlayerEventStatistics)
-            .OrderBy(item => item.Date).ThenBy(item => item.EventId).ToArray();
+        var allScores = participations
+            .SelectMany(item => item.Scores ?? [])
+            .ToArray();
+
+        var events = participations
+            .Select(ToPlayerEventStatistics)
+            .OrderBy(item => item.Date)
+            .ThenBy(item => item.EventId)
+            .ToArray();
+
         var totalPoints = allScores.Sum(item => item.Points);
 
         return new PlayerStatistics
@@ -80,6 +104,27 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
             Events = events
         };
     }
+
+    #endregion
+
+    #region Private Methods
+
+    private static decimal? Divide(int numerator, int denominator)
+        => denominator == 0 ? null : (decimal)numerator / denominator;
+
+    private static decimal? FirstArrowPercentage(Score[] scores)
+        => Percentage(scores.Count(item => item.Points is 20 or 18 or 16), scores.Length);
+
+    private static int GetArrowCount(int points) => points switch
+    {
+        20 or 18 or 16 => 1,
+        14 or 12 or 10 => 2,
+        8 or 6 or 4 or 0 => 3,
+        _ => throw new InvalidOperationException($"Score points {points} cannot be used to calculate arrow statistics.")
+    };
+
+    private static decimal? Percentage(int numerator, int denominator)
+        => denominator == 0 ? null : 100m * numerator / denominator;
 
     private static EventPlayerStatistics ToEventPlayerStatistics(PlayerEvent playerEvent)
     {
@@ -129,20 +174,5 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         };
     }
 
-    private static int GetArrowCount(int points) => points switch
-    {
-        20 or 18 or 16 => 1,
-        14 or 12 or 10 => 2,
-        8 or 6 or 4 or 0 => 3,
-        _ => throw new InvalidOperationException($"Score points {points} cannot be used to calculate arrow statistics.")
-    };
-
-    private static decimal? FirstArrowPercentage(IReadOnlyCollection<Score> scores)
-        => Percentage(scores.Count(item => item.Points is 20 or 18 or 16), scores.Count);
-
-    private static decimal? Divide(int numerator, int denominator)
-        => denominator == 0 ? null : (decimal)numerator / denominator;
-
-    private static decimal? Percentage(int numerator, int denominator)
-        => denominator == 0 ? null : 100m * numerator / denominator;
+    #endregion
 }
