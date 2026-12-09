@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPlayerEventRepository, PlayerEventRepository>();
         services.AddScoped<IPlayerRepository, PlayerRepository>();
         services.AddScoped<IScoreRepository, ScoreRepository>();
+        services.AddScoped<IStatisticsRepository, StatisticsRepository>();
 
         return services;
     }

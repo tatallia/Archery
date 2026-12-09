@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPlayerEventService, PlayerEventService>();
         services.AddScoped<IPlayerService, PlayerService>();
         services.AddScoped<IScoreService, ScoreService>();
+        services.AddScoped<IStatisticsService, StatisticsService>();
 
         return services;
     }
