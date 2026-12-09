@@ -10,6 +10,9 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddServices(this IServiceCollection services)
     {
         services.AddScoped<IArcheryTrailService, ArcheryTrailService>();
+        services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IPlayerEventService, PlayerEventService>();
+        services.AddScoped<IPlayerService, PlayerService>();
 
         return services;
     }

@@ -1,14 +1,10 @@
-using Archery.Data.Contract;
-using Archery.Data.EF;
 using Archery.Domain.Model.ArcheryTrail;
 using Microsoft.EntityFrameworkCore;
-using MySqlConnector;
-using System.Text.Json;
 
 namespace Archery.Data.Repository.Test;
 
 [Trait("Category", "Integration")]
-public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
+public sealed class ArcheryTrailRepositoryTests : RepositoryTestsBase
 {
     #region Private Members
 
@@ -26,25 +22,30 @@ public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
         (10, "Traisental Parcours", "St. Poelten", "3100", 25)
     ];
 
-    private ArcheryContext? context;
-
     #endregion
 
     #region Public Properties
 
-    public static IEnumerable<object[]> TrailData => ExpectedTrails.Select(trail => new object[]
+    public static TheoryData<int, string, string, string, int> TrailData
     {
-        trail.Id, trail.Name, trail.Location, trail.PostalCode, trail.AnimalCount
-    });
+        get
+        {
+            var data = new TheoryData<int, string, string, string, int>();
+
+            foreach (var (Id, Name, Location, PostalCode, AnimalCount) in ExpectedTrails)
+            {
+                data.Add(Id, Name, Location, PostalCode, AnimalCount);
+            }
+
+            return data;
+        }
+    }
 
     #endregion
 
     #region Private Properties
 
-    private ArcheryContext Context => context
-            ?? throw new InvalidOperationException("The test database has not been initialized.");
-
-    private IArcheryTrailRepository Repository => new ArcheryTrailRepository(Context);
+    private ArcheryTrailRepository Repository => new(Context);
 
     #endregion
 
@@ -112,22 +113,6 @@ public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
         await AssertOriginalTrailsAsync();
     }
 
-    public async Task DisposeAsync()
-    {
-        if (context is not null)
-        {
-            try
-            {
-                await context.Database.EnsureDeletedAsync();
-            }
-            finally
-            {
-                await context.DisposeAsync();
-                context = null;
-            }
-        }
-    }
-
     [Fact]
     public async Task Initialize_LoadsCompleteSqlDataset()
     {
@@ -136,47 +121,6 @@ public sealed class ArcheryTrailRepositoryTests : IAsyncLifetime
         Assert.Equal(2, await Context.Events.CountAsync());
         Assert.Equal(9, await Context.PlayerEvents.CountAsync());
         Assert.Equal(246, await Context.Scores.CountAsync());
-    }
-
-    public async Task InitializeAsync()
-    {
-        using var settings = JsonDocument.Parse(await File.ReadAllTextAsync(
-            Path.Combine(AppContext.BaseDirectory, "testsettings.json")));
-        var connectionString = settings.RootElement.GetProperty("ConnectionStrings")
-            .GetProperty(nameof(ArcheryContext)).GetString()
-            ?? throw new InvalidOperationException("The ArcheryContext test connection string is missing.");
-
-        var databaseName = $"archery_repository_test_{Guid.NewGuid():N}";
-        var connection = new MySqlConnectionStringBuilder(connectionString)
-        {
-            Database = databaseName,
-            Pooling = false
-        };
-        var sql = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "SQL", "Testdata.sql"));
-        const string databaseSelection = "USE archery;";
-        if (!sql.Contains(databaseSelection, StringComparison.Ordinal))
-        {
-            throw new InvalidOperationException("Testdata.sql must contain the expected database selection: USE archery;");
-        }
-
-        // The script truncates tables, so it must only target this test's isolated database.
-        sql = sql.Replace(databaseSelection, $"USE `{databaseName}`;", StringComparison.Ordinal);
-        var options = new DbContextOptionsBuilder<ArcheryContext>()
-            .UseMySql(connection.ConnectionString, ServerVersion.AutoDetect(connection.ConnectionString))
-            .UseSnakeCaseNamingConvention()
-            .Options;
-        context = new ArcheryContext(options);
-
-        try
-        {
-            await Context.Database.MigrateAsync();
-            await Context.Database.ExecuteSqlRawAsync(sql);
-        }
-        catch
-        {
-            await DisposeAsync();
-            throw;
-        }
     }
 
     [Fact]
