@@ -45,7 +45,7 @@ public class EventsController(IEventService service) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<EventChangeable>> GetEvent([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<EventDetail>> GetEvent([Range(1, int.MaxValue)] int id, CancellationToken cancellationToken)
     {
         var eventEntity = await service.GetEventByIdAsync(id, cancellationToken);
         return eventEntity is null

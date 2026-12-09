@@ -3,8 +3,9 @@ using Archery.Data.EF;
 using Archery.Data.EF.Entities;
 using Archery.Domain.Model.ArcheryTrail;
 using Archery.Domain.Model.Event;
-using Archery.Domain.Model.PlayerEvent;
+using Archery.Domain.Model.Player;
 using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
 using System.Linq.Expressions;
 
 namespace Archery.Data.Repository;
@@ -16,7 +17,6 @@ public class EventRepository(ArcheryContext context) : IEventRepository
     private static readonly Expression<Func<Event, EventChangeable>> ToModel = eventEntity => new EventChangeable
     {
         Id = eventEntity.Id,
-        ArcheryTrailId = eventEntity.ArcheryTrailId,
         Date = eventEntity.Date,
         Name = eventEntity.Name
     };
@@ -27,49 +27,64 @@ public class EventRepository(ArcheryContext context) : IEventRepository
 
     public async Task<EventChangeable> AddAsync(EventAddable eventToAdd, CancellationToken cancellationToken)
     {
-        await EnsureTrailExistsAsync(eventToAdd.ArcheryTrailId, cancellationToken);
-
-        var playerIds = eventToAdd.PlayerIds;
-
-        if (playerIds.Distinct().Count() != playerIds.Count)
+        if (!eventToAdd.Players.Any())
         {
-            throw new InvalidOperationException("A player cannot be added to the same event more than once.");
+            throw new InvalidOperationException("An event can only be created with players. Ensure to assign some players first.");
         }
 
-        var existingPlayerIds = await context.Players
-            .Where(player => playerIds.Contains(player.Id))
-            .Select(player => player.Id)
-            .ToListAsync(cancellationToken);
-
-        var missingPlayerIds = playerIds.Except(existingPlayerIds).ToArray();
-
-        if (missingPlayerIds.Length > 0)
+        var trail = new ArcheryTrail
         {
-            throw new KeyNotFoundException($"Players with the following ids were not found: {string.Join(", ", missingPlayerIds)}.");
+            Name = eventToAdd.ArcheryTrail!.Name,
+            Location = eventToAdd.ArcheryTrail.Location,
+            PostalCode = eventToAdd.ArcheryTrail.PostalCode,
+            AnimalCount = eventToAdd.ArcheryTrail.AnimalCount
+        };
+        var players = eventToAdd.Players.Select(player => new Player
+        {
+            Email = player.Email,
+            FirstName = player.FirstName,
+            LastName = player.LastName,
+            NickName = player.NickName
+        }).ToArray();
+
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        await context.ArcheryTrails.AddAsync(trail, cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
+
+        await context.Players.AddRangeAsync(players, cancellationToken);
+
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is MySqlException { Number: 1062 })
+        {
+            throw new InvalidOperationException("A player with the same nickname or email already exists.", ex);
         }
 
         var entity = new Event
         {
-            ArcheryTrailId = eventToAdd.ArcheryTrailId,
+            ArcheryTrailId = trail.Id,
             Date = eventToAdd.Date,
             Name = eventToAdd.Name,
-            PlayerEvents = [.. playerIds
-                .Select(playerId => new PlayerEvent
-                {
-                    PlayerId = playerId
-                })]
+            PlayerEvents = [.. players.Select(player => new PlayerEvent { PlayerId = player.Id })]
         };
-
         await context.Events.AddAsync(entity, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         return new EventChangeable
         {
             Id = entity.Id,
-            ArcheryTrailId = entity.ArcheryTrailId,
             Date = entity.Date,
             Name = entity.Name,
-            PlayerIds = playerIds
+            Players = players.Select(p => new PlayerAddable
+            {
+                FirstName = p.FirstName,
+                LastName = p.LastName,
+                NickName = p.NickName,
+                Email = p.Email
+            })
         };
     }
 
@@ -89,32 +104,36 @@ public class EventRepository(ArcheryContext context) : IEventRepository
             .Select(ToModel)
             .ToListAsync(cancellationToken);
 
-    public async Task<EventChangeable?> GetByIdAsync(int id, CancellationToken cancellationToken)
+    public async Task<EventDetail?> GetByIdAsync(int id, CancellationToken cancellationToken)
         => await context.Events
             .AsNoTracking()
+            .Include(e => e.ArcheryTrail)
+            .Include(e => e.PlayerEvents!)
+                .ThenInclude(pe => pe.Player)
             .Where(eventEntity => eventEntity.Id == id)
-            .Select(eventEntity => new EventCore
+            .Select(eventEntity => new EventDetail
             {
                 Id = eventEntity.Id,
                 Name = eventEntity.Name,
                 Date = eventEntity.Date,
-                ArcheryTrailId = eventEntity.ArcheryTrailId,
 
                 ArcheryTrail = new ArcheryTrailChangeable
                 {
                     Id = eventEntity.ArcheryTrail!.Id,
-                    Name = eventEntity.ArcheryTrail.Name,
+                    Name = eventEntity.ArcheryTrail!.Name,
                     Location = eventEntity.ArcheryTrail.Location,
                     PostalCode = eventEntity.ArcheryTrail.PostalCode,
                     AnimalCount = eventEntity.ArcheryTrail.AnimalCount
                 },
 
-                PlayerEvents = eventEntity.PlayerEvents!
-                    .Select(playerEvent => new PlayerEventChangeable
+                Players = eventEntity.PlayerEvents!
+                    .Select(playerEvent => new PlayerChangeable
                     {
-                        Id = playerEvent.Id,
-                        EventId = playerEvent.EventId,
-                        PlayerId = playerEvent.PlayerId
+                        Id = playerEvent.Player!.Id,
+                        NickName = playerEvent.Player!.NickName,
+                        FirstName = playerEvent.Player!.FirstName,
+                        LastName = playerEvent.Player!.LastName,
+                        Email = playerEvent.Player!.Email
                     })
                     .ToList()
             })
@@ -125,26 +144,11 @@ public class EventRepository(ArcheryContext context) : IEventRepository
         var entity = await context.Events.FirstOrDefaultAsync(item => item.Id == eventToUpdate.Id, cancellationToken)
             ?? throw new KeyNotFoundException($"Event with id {eventToUpdate.Id} could not be updated, due to it was not found.");
 
-        await EnsureTrailExistsAsync(eventToUpdate.ArcheryTrailId, cancellationToken);
-
-        entity.ArcheryTrailId = eventToUpdate.ArcheryTrailId;
         entity.Date = eventToUpdate.Date;
         entity.Name = eventToUpdate.Name;
 
         await context.SaveChangesAsync(cancellationToken);
         return eventToUpdate;
-    }
-
-    #endregion
-
-    #region Private Methods
-
-    private async Task EnsureTrailExistsAsync(int id, CancellationToken cancellationToken)
-    {
-        if (!await context.ArcheryTrails.AnyAsync(trail => trail.Id == id, cancellationToken))
-        {
-            throw new KeyNotFoundException($"Archery Trail with id {id} was not found.");
-        }
     }
 
     #endregion
