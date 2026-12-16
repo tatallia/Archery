@@ -14,15 +14,6 @@
 * { box-sizing: border-box; }
 button, input { font: inherit; } /* Buttons und Inputs übernehmen die Schrift der Seite */
 
-.card {
-  width: 100%;
-  max-width: 430px;
-  padding: 12px 20px;
-  background: #f7f0e4;
-  border-radius: 18px;
-  text-align: center;
-}
-
 .logo {
   display: grid;
   place-items: center;

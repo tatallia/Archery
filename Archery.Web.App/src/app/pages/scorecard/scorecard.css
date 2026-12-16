@@ -1,0 +1,21 @@
+.player-tag {
+    display: inline-flex;
+    margin: 5px;
+    padding: 7px;
+    border: 1px solid transparent;
+    border-radius: 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 150ms ease, opacity 150ms ease;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.player-tag:not(.selected) {
+    opacity: 0.5;
+}
+
+.player-nickname {
+    color: beige;
+    font-size: 0.8rem;
+}

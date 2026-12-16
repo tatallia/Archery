@@ -1,0 +1,8 @@
+<app-card>
+    <h1>Round 1</h1>
+    @for (player of players; track $index;) {
+    <div class="player-tag" [class.selected]="selectedPlayer === player" [style.background-color]="colorRandomizer()" (click)="onPlayerClick(player)">
+        <span class="player-nickname">{{player}}</span>
+    </div>
+    }
+</app-card>

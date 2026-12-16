@@ -2,7 +2,7 @@
 <h1>Parcours und Schützen</h1>
 
 <div class="grid">
-  <section class="card">
+  <app-card>
     <h2>Parcours</h2>
 
     <div class="row">
@@ -42,10 +42,10 @@
         </div>
       </form>
     }
-  </section>
+  </app-card>
 
   <!-- Rechte Karte: Schützen -->
-  <section class="card">
+  <app-card>
     <h2>Schützen</h2>
 
     <form [formGroup]="archerForm" (ngSubmit)="addArcher()">
@@ -80,7 +80,7 @@
         }
       </ul>
     }
-  </section>
+  </app-card>
 </div>
 
 <div class="actions">

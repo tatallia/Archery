@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AppCard } from '../../shared/card/card';
 
 interface Parcours {
   id: number;
@@ -17,7 +18,7 @@ interface Archer {
 
 @Component({
   selector: 'app-setup',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, AppCard],
   templateUrl: './setup.html',
   styleUrl: './setup.css',
 })
