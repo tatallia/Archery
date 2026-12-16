@@ -1,0 +1,56 @@
+<div class="card">
+  <div class="branding">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 24 24">
+        <path d="M3 12h16" />
+        <path d="M14 7l5 5-5 5" />
+        <path d="M3 12l-1-4M3 12l-1 4M7 12l-1-4M7 12l-1 4" />
+      </svg>
+    </div>
+
+    <p class="tagline">3D-Bogenschiessen digital</p>
+    <h1>ARTEMIS</h1>
+    <p class="description">
+      Melde dich an, um deine Runden dauerhaft in der Match-History zu sichern – oder starte direkt als Gast.
+    </p>
+  </div>
+
+  <!-- Tabs zum Umschalten -->
+  <div class="tabs">
+    <button type="button" [class.active]="isLogin" (click)="isLogin = true">Anmelden</button>
+    <button type="button" [class.active]="!isLogin" (click)="isLogin = false">Registrieren</button>
+  </div>
+
+  @if (isLogin) {
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <label for="identifier">E-Mail oder Benutzername</label>
+      <input id="identifier" type="text" formControlName="identifier" placeholder="anna.berger@artemis.at" />
+
+      <label for="login-password">Passwort</label>
+      <input id="login-password" type="password" formControlName="password" placeholder="••••••••" />
+
+      <button type="submit" class="primary" [disabled]="loginForm.invalid">Anmelden &amp; Starten</button>
+    </form>
+  } @else {
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <label for="username">Benutzername</label>
+      <input id="username" type="text" formControlName="username" placeholder="anna.berger" />
+
+      <label for="email">E-Mail</label>
+      <input id="email" type="email" formControlName="email" placeholder="anna.berger@artemis.at" />
+
+      <label for="register-password">Passwort</label>
+      <input id="register-password" type="password" formControlName="password" placeholder="mind. 6 Zeichen" />
+
+      @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+        <p class="error">Das Passwort muss mindestens 6 Zeichen lang sein.</p>
+      }
+
+      <button type="submit" class="primary" [disabled]="registerForm.invalid">Registrieren &amp; Starten</button>
+    </form>
+  }
+
+  <div class="divider"><span>ODER</span></div>
+
+  <button type="button" class="guest" (click)="playAsGuest()">Ohne Anmeldung spielen</button>
+</div>
