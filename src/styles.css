@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #E6DEC8;
+  color: #1E3A2F;
+  font-family: system-ui, -apple-system, sans-serif;
+}
