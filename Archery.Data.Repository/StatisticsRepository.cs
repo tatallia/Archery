@@ -17,7 +17,8 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
             .Include(item => item.PlayerEvents!)
                 .ThenInclude(item => item.Player)
             .Include(item => item.PlayerEvents!)
-                .ThenInclude(item => item.Scores)
+                .ThenInclude(item => item.Scores!)
+                .ThenInclude(item => item.Rating)
             .AsSplitQuery()
             .FirstOrDefaultAsync(item => item.Id == eventId, cancellationToken);
 
@@ -43,8 +44,8 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
 
         var highestScore = scoredPlayers.Length > 0 ? scoredPlayers.Max(item => item.TotalPoints) : (int?)null;
         var totalRounds = checked(eventEntity.ArcheryTrail!.AnimalCount * participants.Length);
-        var arrowCount = allScores.Sum(item => GetArrowCount(item.Points));
-        var totalPoints = allScores.Sum(item => item.Points);
+        var arrowCount = allScores.Sum(item => item.Rating!.ArrowNumber);
+        var totalPoints = allScores.Sum(item => item.Rating!.Points);
 
         return new EventStatistics
         {
@@ -67,7 +68,8 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
     {
         var player = await context.Players.AsNoTracking()
             .Include(item => item.PlayerEvents!)
-                .ThenInclude(item => item.Scores)
+                .ThenInclude(item => item.Scores!)
+                .ThenInclude(item => item.Rating)
             .Include(item => item.PlayerEvents!)
                 .ThenInclude(item => item.Event!)
                 .ThenInclude(item => item.ArcheryTrail)
@@ -90,7 +92,7 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
             .ThenBy(item => item.EventId)
             .ToArray();
 
-        var totalPoints = allScores.Sum(item => item.Points);
+        var totalPoints = allScores.Sum(item => item.Rating!.Points);
 
         return new PlayerStatistics
         {
@@ -113,15 +115,7 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         => denominator == 0 ? null : (decimal)numerator / denominator;
 
     private static decimal? FirstArrowPercentage(Score[] scores)
-        => Percentage(scores.Count(item => item.Points is 20 or 18 or 16), scores.Length);
-
-    private static int GetArrowCount(int points) => points switch
-    {
-        20 or 18 or 16 => 1,
-        14 or 12 or 10 => 2,
-        8 or 6 or 4 or 0 => 3,
-        _ => throw new InvalidOperationException($"Score points {points} cannot be used to calculate arrow statistics.")
-    };
+        => Percentage(scores.Count(item => item.Rating!.ArrowNumber == 1), scores.Length);
 
     private static decimal? Percentage(int numerator, int denominator)
         => denominator == 0 ? null : 100m * numerator / denominator;
@@ -129,13 +123,13 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
     private static EventPlayerStatistics ToEventPlayerStatistics(PlayerEvent playerEvent)
     {
         var scores = (playerEvent.Scores ?? []).OrderBy(item => item.AnimalNumber).ToArray();
-        var totalPoints = scores.Sum(item => item.Points);
+        var totalPoints = scores.Sum(item => item.Rating!.Points);
         var cumulative = 0;
         var progress = scores.Select(score => new ScoreProgressPoint
         {
             AnimalNumber = score.AnimalNumber,
-            Points = score.Points,
-            CumulativePoints = cumulative += score.Points
+            Points = score.Rating!.Points,
+            CumulativePoints = cumulative += score.Rating!.Points
         }).ToArray();
 
         return new EventPlayerStatistics
@@ -145,7 +139,7 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
             NickName = playerEvent.Player!.NickName,
             TotalPoints = totalPoints,
             ScoredRounds = scores.Length,
-            ArrowCount = scores.Sum(item => GetArrowCount(item.Points)),
+            ArrowCount = scores.Sum(item => item.Rating!.ArrowNumber),
             AveragePointsPerRound = Divide(totalPoints, scores.Length),
             FirstArrowHitPercentage = FirstArrowPercentage(scores),
             ScoreProgress = progress
@@ -157,7 +151,7 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         var eventEntity = playerEvent.Event!;
         var trail = eventEntity.ArcheryTrail!;
         var scores = (playerEvent.Scores ?? []).ToArray();
-        var totalPoints = scores.Sum(item => item.Points);
+        var totalPoints = scores.Sum(item => item.Rating!.Points);
         return new PlayerEventStatistics
         {
             EventId = eventEntity.Id,

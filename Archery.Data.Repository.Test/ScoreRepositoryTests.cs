@@ -26,8 +26,9 @@ public sealed class ScoreRepositoryTests : RepositoryTestsBase
         var expected = (created.Id, input.PlayerEventId, input.AnimalNumber, input.Points);
         Assert.Equal(expected, ToValues(created));
         Context.ChangeTracker.Clear();
-        var persisted = await Context.Scores.AsNoTracking().SingleAsync(item => item.Id == created.Id);
-        Assert.Equal(expected, (persisted.Id, persisted.PlayerEventId, persisted.AnimalNumber, persisted.Points));
+        var persisted = await Context.Scores.AsNoTracking().Include(item => item.Rating).SingleAsync(item => item.Id == created.Id);
+        Assert.Equal(expected, (persisted.Id, persisted.PlayerEventId, persisted.AnimalNumber, persisted.Rating!.Points));
+        Assert.Equal(10, await Context.Ratings.CountAsync());
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
 
@@ -81,7 +82,7 @@ public sealed class ScoreRepositoryTests : RepositoryTestsBase
         var expected = await Context.Scores.AsNoTracking()
             .Where(item => playerEventIds.Contains(item.PlayerEventId))
             .OrderBy(item => item.Id)
-            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, item.Points }).ToListAsync();
+            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, Points = item.Rating!.Points }).ToListAsync();
 
         var actual = await Repository.GetByEventIdAsync(eventId, CancellationToken.None);
 
@@ -103,7 +104,7 @@ public sealed class ScoreRepositoryTests : RepositoryTestsBase
         var expected = await Context.Scores.AsNoTracking()
             .Where(item => item.PlayerEventId == playerEventId)
             .OrderBy(item => item.Id)
-            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, item.Points }).ToListAsync();
+            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, Points = item.Rating!.Points }).ToListAsync();
 
         var actual = await Repository.GetByEventIdAndPlayerIdAsync(eventId, playerId, CancellationToken.None);
 
@@ -122,7 +123,7 @@ public sealed class ScoreRepositoryTests : RepositoryTestsBase
         var expected = await Context.Scores.AsNoTracking()
             .Where(item => playerEventIds.Contains(item.PlayerEventId))
             .OrderBy(item => item.Id)
-            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, item.Points }).ToListAsync();
+            .Select(item => new { item.Id, item.PlayerEventId, item.AnimalNumber, Points = item.Rating!.Points }).ToListAsync();
 
         var actual = await Repository.GetByPlayerIdAsync(playerId, CancellationToken.None);
 
@@ -151,8 +152,10 @@ public sealed class ScoreRepositoryTests : RepositoryTestsBase
 
         Assert.Equal(ToValues(input), ToValues(updated));
         Context.ChangeTracker.Clear();
-        var persisted = await Context.Scores.AsNoTracking().SingleAsync(item => item.Id == 1);
-        Assert.Equal(ToValues(input), (persisted.Id, persisted.PlayerEventId, persisted.AnimalNumber, persisted.Points));
+        var persisted = await Context.Scores.AsNoTracking().Include(item => item.Rating).SingleAsync(item => item.Id == 1);
+        Assert.Equal(ToValues(input), (persisted.Id, persisted.PlayerEventId, persisted.AnimalNumber, persisted.Rating!.Points));
+        Assert.Equal(16, await Context.Ratings.Where(item => item.Id == 3).Select(item => item.Points).SingleAsync());
+        Assert.Equal(10, await Context.Ratings.CountAsync());
         Assert.Equal(245, await Context.Scores.CountAsync());
         Assert.Equal((2, 1, 2, 10), ToValues((await Repository.GetByIdAsync(2, CancellationToken.None))!));
     }
@@ -231,8 +234,9 @@ public sealed class ScoreValidationTests : RepositoryTestsBase
 
         Assert.Equal(points, created.Points);
         Context.ChangeTracker.Clear();
-        var persisted = await Context.Scores.AsNoTracking().SingleAsync(item => item.Id == created.Id);
-        Assert.Equal((1, 1, points), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Points));
+        var persisted = await Context.Scores.AsNoTracking().Include(item => item.Rating).SingleAsync(item => item.Id == created.Id);
+        Assert.Equal((1, 1, points), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Rating!.Points));
+        Assert.Equal(10, await Context.Ratings.CountAsync());
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
 
@@ -273,8 +277,9 @@ public sealed class ScoreValidationTests : RepositoryTestsBase
 
         Assert.Equal(points, updated.Points);
         Context.ChangeTracker.Clear();
-        var persisted = await Context.Scores.AsNoTracking().SingleAsync(item => item.Id == 1);
-        Assert.Equal((1, 1, points), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Points));
+        var persisted = await Context.Scores.AsNoTracking().Include(item => item.Rating).SingleAsync(item => item.Id == 1);
+        Assert.Equal((1, 1, points), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Rating!.Points));
+        Assert.Equal(10, await Context.Ratings.CountAsync());
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
 
@@ -291,8 +296,8 @@ public sealed class ScoreValidationTests : RepositoryTestsBase
 
         Assert.Contains("Points must be", exception.Message);
         Context.ChangeTracker.Clear();
-        var persisted = await Context.Scores.AsNoTracking().SingleAsync(item => item.Id == 1);
-        Assert.Equal((1, 1, 16), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Points));
+        var persisted = await Context.Scores.AsNoTracking().Include(item => item.Rating).SingleAsync(item => item.Id == 1);
+        Assert.Equal((1, 1, 16), (persisted.PlayerEventId, persisted.AnimalNumber, persisted.Rating!.Points));
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
 }

@@ -65,7 +65,7 @@ public sealed class StatisticsRepositoryTests : RepositoryTestsBase
     {
         await SetKnownScoresAsync();
         var secondPlayerScores = await Context.Scores.Where(item => item.PlayerEventId == 2).ToListAsync();
-        secondPlayerScores.Single(item => item.AnimalNumber == 3).Points = 14;
+        secondPlayerScores.Single(item => item.AnimalNumber == 3).RatingId = await RatingIdAsync(14);
         await Context.SaveChangesAsync();
         Context.ChangeTracker.Clear();
 
@@ -126,7 +126,7 @@ public sealed class StatisticsRepositoryTests : RepositoryTestsBase
         var scores = await Context.Scores.Where(item => item.PlayerEvent!.EventId == 1).ToListAsync();
         Context.Scores.RemoveRange(scores);
         await Context.SaveChangesAsync();
-        Context.Scores.Add(new Score { PlayerEventId = 1, AnimalNumber = 1, Points = points });
+        Context.Scores.Add(new Score { PlayerEventId = 1, AnimalNumber = 1, RatingId = await RatingIdAsync(points) });
         await Context.SaveChangesAsync();
         Context.ChangeTracker.Clear();
 
@@ -157,14 +157,17 @@ public sealed class StatisticsRepositoryTests : RepositoryTestsBase
         Context.Scores.RemoveRange(existing);
         await Context.SaveChangesAsync();
         Context.Scores.AddRange(
-            new Score { PlayerEventId = 1, AnimalNumber = 1, Points = 20 },
-            new Score { PlayerEventId = 1, AnimalNumber = 2, Points = 10 },
-            new Score { PlayerEventId = 1, AnimalNumber = 4, Points = 0 },
-            new Score { PlayerEventId = 2, AnimalNumber = 1, Points = 16 },
-            new Score { PlayerEventId = 2, AnimalNumber = 3, Points = 8 },
-            new Score { PlayerEventId = 6, AnimalNumber = 1, Points = 14 },
-            new Score { PlayerEventId = 6, AnimalNumber = 2, Points = 18 });
+            new Score { PlayerEventId = 1, AnimalNumber = 1, RatingId = await RatingIdAsync(20) },
+            new Score { PlayerEventId = 1, AnimalNumber = 2, RatingId = await RatingIdAsync(10) },
+            new Score { PlayerEventId = 1, AnimalNumber = 4, RatingId = await RatingIdAsync(0) },
+            new Score { PlayerEventId = 2, AnimalNumber = 1, RatingId = await RatingIdAsync(16) },
+            new Score { PlayerEventId = 2, AnimalNumber = 3, RatingId = await RatingIdAsync(8) },
+            new Score { PlayerEventId = 6, AnimalNumber = 1, RatingId = await RatingIdAsync(14) },
+            new Score { PlayerEventId = 6, AnimalNumber = 2, RatingId = await RatingIdAsync(18) });
         await Context.SaveChangesAsync();
         Context.ChangeTracker.Clear();
     }
+
+    private Task<int> RatingIdAsync(int points)
+        => Context.Ratings.Where(rating => rating.Points == points).Select(rating => rating.Id).SingleAsync();
 }

@@ -16,6 +16,8 @@ public class ArcheryContext(DbContextOptions<ArcheryContext> options) : DbContex
 
     public DbSet<Player> Players => Set<Player>();
 
+    public DbSet<Rating> Ratings => Set<Rating>();
+
     public DbSet<Score> Scores => Set<Score>();
 
     #endregion

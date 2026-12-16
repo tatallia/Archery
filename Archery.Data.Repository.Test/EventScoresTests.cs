@@ -20,12 +20,13 @@ public sealed class EventScoresTests : RepositoryTestsBase
         await Repository.AddForEventAsync(1, input, CancellationToken.None);
 
         Context.ChangeTracker.Clear();
-        var scores = await Context.Scores.AsNoTracking()
+        var scores = await Context.Scores.AsNoTracking().Include(score => score.Rating)
             .Where(score => (score.PlayerEventId == 1 && (score.AnimalNumber == 1 || score.AnimalNumber == 30))
                 || (score.PlayerEventId == 2 && score.AnimalNumber == 1))
             .OrderBy(score => score.PlayerEventId).ThenBy(score => score.AnimalNumber).ToListAsync();
         Assert.Equal(new[] { (1, 1, 20), (1, 30, 0), (2, 1, 18) },
-            scores.Select(score => (score.PlayerEventId, score.AnimalNumber, score.Points)));
+            scores.Select(score => (score.PlayerEventId, score.AnimalNumber, score.Rating!.Points)));
+        Assert.Equal(10, await Context.Ratings.CountAsync());
         Assert.All(scores, score => Assert.True(score.Id > 246));
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
@@ -37,7 +38,7 @@ public sealed class EventScoresTests : RepositoryTestsBase
         Context.Scores.RemoveRange(removed);
         await Context.SaveChangesAsync();
         await Context.Database.ExecuteSqlRawAsync(
-            "CREATE TRIGGER reject_test_score BEFORE INSERT ON score FOR EACH ROW BEGIN IF NEW.points = 18 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Test insert failure'; END IF; END");
+            "CREATE TRIGGER reject_test_score BEFORE INSERT ON score FOR EACH ROW BEGIN IF (SELECT points FROM rating WHERE id = NEW.rating_id) = 18 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Test insert failure'; END IF; END");
         var before = await ScoreValuesAsync();
 
         await Assert.ThrowsAsync<DbUpdateException>(() =>
@@ -134,8 +135,8 @@ public sealed class EventScoresTests : RepositoryTestsBase
     private async Task<(int Id, int PlayerEventId, int AnimalNumber, int Points)[]> ScoreValuesAsync()
     {
         Context.ChangeTracker.Clear();
-        var scores = await Context.Scores.AsNoTracking().OrderBy(score => score.Id).ToListAsync();
-        return scores.Select(score => (score.Id, score.PlayerEventId, score.AnimalNumber, score.Points)).ToArray();
+        var scores = await Context.Scores.AsNoTracking().Include(score => score.Rating).OrderBy(score => score.Id).ToListAsync();
+        return scores.Select(score => (score.Id, score.PlayerEventId, score.AnimalNumber, score.Rating!.Points)).ToArray();
     }
 
     private static EventScoresAddable Batch(params (int PlayerEventId, int AnimalNumber, int Points)[] scores)

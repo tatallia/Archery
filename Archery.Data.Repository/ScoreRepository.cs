@@ -17,10 +17,8 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
         Id = score.Id,
         AnimalNumber = score.AnimalNumber,
         PlayerEventId = score.PlayerEventId,
-        Points = score.Points
+        Points = score.Rating!.Points
     };
-
-    private readonly IReadOnlyCollection<int> _validPoints = [0, 4, 6, 8, 10, 12, 14, 16, 18, 20];
 
     #endregion
 
@@ -28,13 +26,13 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
 
     public async Task<ScoreChangeable> AddAsync(ScoreAddable score, CancellationToken cancellationToken)
     {
-        await ValidateAsync(score, null, cancellationToken);
+        var ratingId = await ValidateAsync(score, null, cancellationToken);
 
         var entity = new Score
         {
             AnimalNumber = score.AnimalNumber,
             PlayerEventId = score.PlayerEventId,
-            Points = score.Points
+            RatingId = ratingId
         };
 
         await context.Scores.AddAsync(entity, cancellationToken);
@@ -45,13 +43,13 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
             Id = entity.Id,
             AnimalNumber = entity.AnimalNumber,
             PlayerEventId = entity.PlayerEventId,
-            Points = entity.Points
+            Points = score.Points
         };
     }
 
     public async Task AddForEventAsync(int eventId, EventScoresAddable eventScores, CancellationToken cancellationToken)
     {
-        var scores = ValidateAndMapScores(eventScores);
+        var scores = await ValidateAndMapScoresAsync(eventScores, cancellationToken);
         var playerEventIds = await ValidateEventAndPlayersAsync(eventId, scores, cancellationToken);
 
         await EnsureScoresDoNotExistAsync(playerEventIds, scores, cancellationToken);
@@ -108,11 +106,11 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
         var entity = await context.Scores.FirstOrDefaultAsync(item => item.Id == score.Id, cancellationToken)
             ?? throw new KeyNotFoundException($"Score with id {score.Id} could not be updated, due to it was not found.");
 
-        await ValidateAsync(score, score.Id, cancellationToken);
+        var ratingId = await ValidateAsync(score, score.Id, cancellationToken);
 
         entity.AnimalNumber = score.AnimalNumber;
         entity.PlayerEventId = score.PlayerEventId;
-        entity.Points = score.Points;
+        entity.RatingId = ratingId;
 
         await context.SaveChangesAsync(cancellationToken);
         return score;
@@ -147,9 +145,9 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
     /// <summary>
     /// Validates the batch structure, player event IDs, positive animal numbers and allowed points,
     /// then converts the request into score entities. Rejects duplicate player event and animal pairs
-    /// within the request. This method does not query or save data.
+    /// within the request. Ratings are resolved without saving data.
     /// </summary>
-    private List<Score> ValidateAndMapScores(EventScoresAddable eventScores)
+    private async Task<List<Score>> ValidateAndMapScoresAsync(EventScoresAddable eventScores, CancellationToken cancellationToken)
     {
         if (eventScores.PlayerEvents is null || eventScores.PlayerEvents.Count == 0)
         {
@@ -173,11 +171,13 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
             throw new ArgumentException("Each score must have a positive animal number.");
         }
 
+        var ratings = await context.Ratings.AsNoTracking()
+            .ToDictionaryAsync(rating => rating.Points, rating => rating.Id, cancellationToken);
         if (eventScores.PlayerEvents
             .SelectMany(item => item.Scores)
-            .Any(score => !_validPoints.Contains(score.Points)))
+            .Any(score => !ratings.ContainsKey(score.Points)))
         {
-            throw new ArgumentException($"Points must be {string.Join(", ", _validPoints)}.");
+            throw new ArgumentException($"Points must be {string.Join(", ", ratings.Keys.Order())}.");
         }
 
         var scores = eventScores.PlayerEvents
@@ -185,7 +185,7 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
             {
                 PlayerEventId = playerEvent.PlayerEventId,
                 AnimalNumber = score.AnimalNumber,
-                Points = score.Points
+                RatingId = ratings[score.Points]
             }))
             .ToList();
 
@@ -204,16 +204,22 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
     /// and no other score has the same player event and animal number. The supplied ID is excluded
     /// from the duplicate check when updating an existing score.
     /// </summary>
-    private async Task ValidateAsync(ScoreAddable score, int? id, CancellationToken cancellationToken)
+    private async Task<int> ValidateAsync(ScoreAddable score, int? id, CancellationToken cancellationToken)
     {
         if (!await context.PlayerEvents.AnyAsync(item => item.Id == score.PlayerEventId, cancellationToken))
         {
             throw new KeyNotFoundException($"Player event with id {score.PlayerEventId} was not found.");
         }
 
-        if (!_validPoints.Contains(score.Points))
+        var ratingId = await context.Ratings
+            .Where(rating => rating.Points == score.Points)
+            .Select(rating => (int?)rating.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+        if (ratingId is null)
         {
-            throw new InvalidOperationException($"Not allowed. Points must be {string.Join(",", _validPoints)}.");
+            var validPoints = await context.Ratings.OrderBy(rating => rating.Points)
+                .Select(rating => rating.Points).ToListAsync(cancellationToken);
+            throw new InvalidOperationException($"Not allowed. Points must be {string.Join(",", validPoints)}.");
         }
 
         if (await context.Scores.AnyAsync(item => item.PlayerEventId == score.PlayerEventId
@@ -221,6 +227,8 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
         {
             throw new InvalidOperationException($"A score for animal number {score.AnimalNumber} already exists for player event with id {score.PlayerEventId}.");
         }
+
+        return ratingId.Value;
     }
 
     /// <summary>

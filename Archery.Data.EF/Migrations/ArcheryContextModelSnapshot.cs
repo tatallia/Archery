@@ -167,6 +167,98 @@ namespace Archery.Data.EF.Migrations
                     b.ToTable("player_event", (string)null);
                 });
 
+            modelBuilder.Entity("Archery.Data.EF.Entities.Rating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArrowNumber")
+                        .HasColumnType("int")
+                        .HasColumnName("arrow_number");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int")
+                        .HasColumnName("points");
+
+                    b.HasKey("Id")
+                        .HasName("pk_rating");
+
+                    b.HasIndex("ArrowNumber", "Points")
+                        .IsUnique()
+                        .HasDatabaseName("ix_rating_arrow_number_points");
+
+                    b.ToTable("rating", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Rating_Points_ArrowNumber", "(arrow_number = 1 AND points IN (20, 18, 16)) OR (arrow_number = 2 AND points IN (14, 12, 10)) OR (arrow_number = 3 AND points IN (8, 6, 4, 0))");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArrowNumber = 1,
+                            Points = 20
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArrowNumber = 1,
+                            Points = 18
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArrowNumber = 1,
+                            Points = 16
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArrowNumber = 2,
+                            Points = 14
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArrowNumber = 2,
+                            Points = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArrowNumber = 2,
+                            Points = 10
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArrowNumber = 3,
+                            Points = 8
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ArrowNumber = 3,
+                            Points = 6
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ArrowNumber = 3,
+                            Points = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ArrowNumber = 3,
+                            Points = 0
+                        });
+                });
+
             modelBuilder.Entity("Archery.Data.EF.Entities.Score", b =>
                 {
                     b.Property<int>("Id")
@@ -184,21 +276,21 @@ namespace Archery.Data.EF.Migrations
                         .HasColumnType("int")
                         .HasColumnName("player_event_id");
 
-                    b.Property<int>("Points")
+                    b.Property<int>("RatingId")
                         .HasColumnType("int")
-                        .HasColumnName("points");
+                        .HasColumnName("rating_id");
 
                     b.HasKey("Id")
                         .HasName("pk_score");
+
+                    b.HasIndex("RatingId")
+                        .HasDatabaseName("ix_score_rating_id");
 
                     b.HasIndex("PlayerEventId", "AnimalNumber")
                         .IsUnique()
                         .HasDatabaseName("ix_score_player_event_id_animal_number");
 
-                    b.ToTable("score", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_Target_Points", "Points IN (0, 4, 6, 8, 10, 12, 14, 16, 18, 20)");
-                        });
+                    b.ToTable("score", (string)null);
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.Event", b =>
@@ -243,7 +335,16 @@ namespace Archery.Data.EF.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_score_player_event_player_event_id");
 
+                    b.HasOne("Archery.Data.EF.Entities.Rating", "Rating")
+                        .WithMany("Scores")
+                        .HasForeignKey("RatingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_score_rating_rating_id");
+
                     b.Navigation("PlayerEvent");
+
+                    b.Navigation("Rating");
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.ArcheryTrail", b =>
@@ -262,6 +363,11 @@ namespace Archery.Data.EF.Migrations
                 });
 
             modelBuilder.Entity("Archery.Data.EF.Entities.PlayerEvent", b =>
+                {
+                    b.Navigation("Scores");
+                });
+
+            modelBuilder.Entity("Archery.Data.EF.Entities.Rating", b =>
                 {
                     b.Navigation("Scores");
                 });
