@@ -1,0 +1,18 @@
+﻿using Archery.Data.Contract;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Archery.Data.Repository.Extensions;
+
+public static class ServiceCollectionExtensions
+{
+    #region Public Methods
+
+    public static IServiceCollection AddRepositories(this IServiceCollection services)
+    {
+        services.AddScoped<IArcheryTrailRepository, ArcheryTrailRepository>();
+
+        return services;
+    }
+
+    #endregion
+}
