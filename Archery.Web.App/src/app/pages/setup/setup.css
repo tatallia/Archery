@@ -27,12 +27,13 @@ h1 {
 /* Zwei Karten nebeneinander */
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
 
 .card {
+  min-width: 0;
   padding: 27px;
   background: #f3eee1;
   border: 1px solid #dacdc0;
@@ -60,6 +61,8 @@ form { display: flex; flex-direction: column; }
 label { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #3e554a; }
 
 input {
+  width: 100%;
+  min-width: 0;
   margin-bottom: 14px;
   padding: 13px 16px;
   color: var(--green);
@@ -111,9 +114,9 @@ h3 {
   border-radius: 14px;
 }
 
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
+.dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
 li:nth-child(even) .dot { background: var(--green); }
-.name { flex: 1; font-size: 14px; color: #657567; }
+.name { flex: 1; min-width: 0; font-size: 14px; color: #657567; overflow-wrap: anywhere; }
 
 .trash { padding: 4px; background: none; }
 .trash svg { display: block; width: 20px; height: 20px; fill: none; stroke: #662e1d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -124,7 +127,7 @@ li:nth-child(even) .dot { background: var(--green); }
 
 /* Handy */
 @media (max-width: 800px) {
-  .grid { grid-template-columns: 1fr; gap: 20px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .card { padding: 20px; border-radius: 22px; }
   .zip { width: 110px; }
   .play { width: 100%; }

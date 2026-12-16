@@ -1,11 +1,35 @@
+@if (showNavbar) {
+  <header class="navbar">
+    <a class="brand" routerLink="/setup">
+      <span class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M3 12h16" />
+          <path d="M14 7l5 5-5 5" />
+          <path d="M3 12l-1-4M3 12l-1 4M7 12l-1-4M7 12l-1 4" />
+        </svg>
+      </span>
+      <span class="brand-name">ARTEMIS</span>
+    </a>
 
+    <input #menu type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="burger" aria-label="Menü">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
 
-  <main class="inhalt">
-    <router-outlet />
-  </main>
+    <nav class="links">
+      <a routerLink="/setup" routerLinkActive="active" (click)="menu.checked = false">Spielen</a>
+      <a routerLink="/statistics" routerLinkActive="active" (click)="menu.checked = false">Statistik</a>
+    </nav>
+  </header>
+}
 
-  <footer class="fusszeile">
-    <div class="fuss-innen">
-      <span>ARTEMIS · Trainings- &amp; Turnier-Begleiter</span>
-    </div>
-  </footer>
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">ARTEMIS</span>
+  <span class="slogan">3D-Bogenschieß Scorecard &amp; Statistik</span>
+</footer>

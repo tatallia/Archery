@@ -6,7 +6,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  min-height: 100%;
   padding: 4px 8px;
+  transform: translateY(-76px);
   color: var(--green);
   font-family: system-ui, 'Segoe UI', sans-serif;
 }

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -11,7 +11,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 export class Login {
   // true = Tab "Anmelden", false = Tab "Registrieren"
   isLogin = true;
-
+  private router= inject(Router);
   // Beim Anmelden reicht E-Mail ODER Benutzername, deshalb nur "required"
   loginForm = new FormGroup({
     identifier: new FormControl('', [Validators.required]),
@@ -24,20 +24,13 @@ export class Login {
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 
-  // "Demo-Zugang ausfüllen": trägt Beispieldaten in das Formular ein
-  fillDemo() {
-    this.loginForm.patchValue({
-      identifier: 'anna.berger@artemis.at',
-      password: 'demo1234',
-    });
-  }
-
   onLogin() {
     if (this.loginForm.invalid) {
       return;
     }
     const data = this.loginForm.value;
     console.log('Login with:', data);
+    this.router.navigate(['/setup']);
     // Später: this.authService.login(data)
   }
 
@@ -47,11 +40,11 @@ export class Login {
     }
     const data = this.registerForm.value;
     console.log('Register with:', data);
+    this.router.navigate(['/setup']);
     // Später: this.authService.register(data)
   }
 
   playAsGuest() {
-    console.log('Start as guest');
-    // Später: zur Spielseite navigieren
+  this.router.navigate(['/setup']);
   }
 }
