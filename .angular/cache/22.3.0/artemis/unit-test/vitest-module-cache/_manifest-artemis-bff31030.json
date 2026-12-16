@@ -1,0 +1,25 @@
+{
+  "name": "artemis",
+  "root": "C:/Users/spari/Berufsschule/PP/Archery",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "db170cb5b9aab0224e77e285e08ec22b20e8b8f6",
+      "/init-testbed.js": "4e3a67a22942ff66f3df5b2e5c463538d30f3c81",
+      "/chunk-CGZBV6BD.js": "12cef8a313f28c4da144aac4b2dd289e1515ab16",
+      "/vitest-mock-patch.js": "3f2ba8bc69368f64576250c03d6345df07675be8",
+      "/src/app/pages/login/login.spec.ts": "6d833c9262dc03813c0c52a3362ee2a85d9bd9e7",
+      "/src/app/app.spec.ts": "6a58ecf1ff9826bc22733b6735a8e4608f907531"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/forms/fesm2022/forms.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/forms/fesm2022/forms.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/spari/Berufsschule/PP/Archery/node_modules/@angular/router/fesm2022/router.mjs"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterOutlet"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// src/app/app.spec.ts
+
+// src/app/app.ts
+
+
+
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 6,
+		vars: 0,
+		consts: [
+			[1, "inhalt"],
+			[1, "fusszeile"],
+			[1, "fuss-innen"]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelementStart(0, "main", 0);
+				__vite_ssr_import_4__.ɵɵelement(1, "router-outlet");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(2, "footer", 1)(3, "div", 2)(4, "span");
+				__vite_ssr_import_4__.ɵɵtext(5, "ARTEMIS · Trainings- & Turnier-Begleiter");
+				__vite_ssr_import_4__.ɵɵelementEnd()()();
+			}
+		},
+		dependencies: [__vite_ssr_import_3__.RouterOutlet],
+		styles: ["\n[_nghost-%COMP%] {\n  min-height: 100vh;\n  min-height: 100dvh;\n  display: flex;\n  flex-direction: column;\n  background-color: #E6DEC8;\n  color: #1E3A2F;\n}\n.kopfzeile[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 12px;\n  z-index: 10;\n  padding: 0 16px;\n}\n.kopf-innen[_ngcontent-%COMP%] {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 12px 18px;\n  gap: 6px;\n  background-color: rgba(247, 243, 234, 0.92);\n  border: 1px solid rgba(30, 58, 47, 0.14);\n  border-radius: 999px;\n  box-shadow: 0 8px 24px rgba(30, 58, 47, 0.08);\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n}\n.logo[_ngcontent-%COMP%] {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  margin: 0;\n  border-radius: 50%;\n  background: #1f3a2e;\n  color: #f7f0e4;\n}\n.logo-icon[_ngcontent-%COMP%] {\n  width: 15px;\n  height: 15px;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.inhalt[_ngcontent-%COMP%] {\n  flex: 1;\n  min-height: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 8px 16px;\n}\n.fusszeile[_ngcontent-%COMP%] {\n  padding: 8px 16px;\n  font-size: 12px;\n  color: rgba(30, 58, 47, 0.75);\n}\n.fuss-innen[_ngcontent-%COMP%] {\n  max-width: 960px;\n  margin: 0 auto;\n  padding-top: 8px;\n  border-top: 1px solid rgba(30, 58, 47, 0.14);\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  justify-content: space-between;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			imports: [__vite_ssr_import_3__.RouterOutlet],
+			selector: "app-root",
+			template: "\n\n  <main class=\"inhalt\">\n    <router-outlet />\n  </main>\n\n  <footer class=\"fusszeile\">\n    <div class=\"fuss-innen\">\n      <span>ARTEMIS · Trainings- &amp; Turnier-Begleiter</span>\n    </div>\n  </footer>",
+			styles: ["/* src/app/app.css */\n:host {\n  min-height: 100vh;\n  min-height: 100dvh;\n  display: flex;\n  flex-direction: column;\n  background-color: #E6DEC8;\n  color: #1E3A2F;\n}\n.kopfzeile {\n  position: sticky;\n  top: 12px;\n  z-index: 10;\n  padding: 0 16px;\n}\n.kopf-innen {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 12px 18px;\n  gap: 6px;\n  background-color: rgba(247, 243, 234, 0.92);\n  border: 1px solid rgba(30, 58, 47, 0.14);\n  border-radius: 999px;\n  box-shadow: 0 8px 24px rgba(30, 58, 47, 0.08);\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n}\n.logo {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  margin: 0;\n  border-radius: 50%;\n  background: #1f3a2e;\n  color: #f7f0e4;\n}\n.logo-icon {\n  width: 15px;\n  height: 15px;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.inhalt {\n  flex: 1;\n  min-height: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 8px 16px;\n}\n.fusszeile {\n  padding: 8px 16px;\n  font-size: 12px;\n  color: rgba(30, 58, 47, 0.75);\n}\n.fuss-innen {\n  max-width: 960px;\n  margin: 0 auto;\n  padding-top: 8px;\n  border-top: 1px solid rgba(30, 58, 47, 0.14);\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  justify-content: space-between;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "src/app/app.ts",
+		lineNumber: 9
+	});
+})();
+// src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		const app = fixture.componentInstance;
+		expect(app).toBeTruthy();
+	});
+	it("should render the app footer", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector(".fusszeile")?.textContent).toContain("ARTEMIS");
+	});
+});
+//# debugId=2f2a904c-95ff-5292-a934-6b536087de67
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3NwYXJpL0JlcnVmc3NjaHVsZS9QUC9BcmNoZXJ5L3NyYy9hcHAvYXBwLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;AACA;;;;;;;;;AAOM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;ICNd,sBAAAA,eAAA;IACE,sBAAAC,UAAA;IACF,sBAAAC,aAAA;IAEA,sBAAAF,eAAA,gBAA0B,aACA;IAChB,sBAAAG,OAAA;IAA4C,sBAAAD,aAAA,EAAO,EACrD;;;iBDNE,kCAAY;EAAA;CAAA;;;4FAKX,KAAG;QANf;;YACU,CAAC,kCAAY;GAAC,UACb;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADLhB,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,GAAG,EACf,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,MAAM,QAAQ;EACpB,OAAO,GAAG,EAAE,WAAW;CACzB,CAAC;CAED,GAAG,gCAAgC,YAAY;EAC7C,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,WAAW,QAAQ;EACzB,OAAO,SAAS,cAAc,YAAY,GAAG,WAAW,EAAE,UAAU,SAAS;CAC/E,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275element","\\u0275\\u0275elementEnd","\\u0275\\u0275text"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { App } from './app';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(App);\n    const app = fixture.componentInstance;\n    expect(app).toBeTruthy();\n  });\n\n  it('should render the app footer', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const compiled = fixture.nativeElement as HTMLElement;\n    expect(compiled.querySelector('.fusszeile')?.textContent).toContain('ARTEMIS');\n  });\n});\n","import { Component } from '@angular/core';\nimport { RouterOutlet } from '@angular/router';\n@Component({\n  imports: [RouterOutlet],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n}\n","\n\n  <main class=\"inhalt\">\n    <router-outlet />\n  </main>\n\n  <footer class=\"fusszeile\">\n    <div class=\"fuss-innen\">\n      <span>ARTEMIS · Trainings- &amp; Turnier-Begleiter</span>\n    </div>\n  </footer>"],"file":"/src/app/app.spec.ts"}

@@ -1,0 +1,88 @@
+<p class="eyebrow">ARTEMIS · SETUP</p>
+<h1>Parcours und Schützen</h1>
+
+<div class="grid">
+  <section class="card">
+    <h2>Parcours</h2>
+
+    <div class="row">
+      <select [formControl]="parcoursControl">
+        <option [ngValue]="null" disabled>Parcours wählen</option>
+        @for (parcours of parcoursList; track parcours.id) {
+          <option [ngValue]="parcours.id">{{ parcours.name }} ({{ parcours.animals }} Tiere)</option>
+        }
+      </select>
+      <button type="button" class="brown" (click)="showNewForm = !showNewForm">Neu erstellen</button>
+    </div>
+
+    @if (showNewForm) {
+      <form class="new-parcours" [formGroup]="newParcoursForm" (ngSubmit)="createParcours()">
+        <h3>Neuer Parcours</h3>
+
+        <label for="parcours-name">Name</label>
+        <input id="parcours-name" type="text" formControlName="name" placeholder="z. B. Almweg Parcours" />
+
+        <div class="two-cols">
+          <div class="field city">
+            <label for="parcours-city">Stadtname</label>
+            <input id="parcours-city" type="text" formControlName="city" placeholder="z. B. Gmunden" />
+          </div>
+          <div class="field zip">
+            <label for="parcours-zip">PLZ</label>
+            <input id="parcours-zip" type="text" inputmode="numeric" formControlName="zip" placeholder="4810" />
+          </div>
+        </div>
+
+        <label for="parcours-animals">Anzahl Tiere im Parcours</label>
+        <input id="parcours-animals" type="number" formControlName="animals" />
+
+        <div class="buttons">
+          <button type="button" class="outline" (click)="cancelNewForm()">Abbrechen</button>
+          <button type="submit" class="green" [disabled]="newParcoursForm.invalid">Hinzufügen</button>
+        </div>
+      </form>
+    }
+  </section>
+
+  <!-- Rechte Karte: Schützen -->
+  <section class="card">
+    <h2>Schützen</h2>
+
+    <form [formGroup]="archerForm" (ngSubmit)="addArcher()">
+      <label for="first-name">Vorname</label>
+      <input id="first-name" type="text" formControlName="firstName" placeholder="Lukas" />
+
+      <label for="last-name">Nachname</label>
+      <input id="last-name" type="text" formControlName="lastName" placeholder="Huber" />
+
+      <label for="nickname">Spitzname</label>
+      <input id="nickname" type="text" formControlName="nickname" placeholder="Falke" />
+
+      <button type="submit" class="green add" [disabled]="archerForm.invalid">Hinzufügen</button>
+    </form>
+
+    @if (archers.length > 0) {
+      <ul class="archers">
+        @for (archer of archers; track $index; let i = $index) {
+          <li>
+            <span class="dot"></span>
+            <strong>{{ archer.nickname }}</strong>
+            <span class="name">{{ archer.firstName }} {{ archer.lastName }}</span>
+            <button type="button" class="trash" (click)="removeArcher(i)">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 7h16" />
+                <path d="M10 11v6M14 11v6" />
+                <path d="M6 7l1 13h10l1-13" />
+                <path d="M9 7V4h6v3" />
+              </svg>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
+
+<div class="actions">
+  <button type="button" class="brown play" [disabled]="!canPlay" (click)="play()">Spielen</button>
+</div>

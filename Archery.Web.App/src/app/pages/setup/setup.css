@@ -1,0 +1,131 @@
+:host {
+  --green: #1e3a2f;
+  --brown: #5e2312;
+  display: block;
+  width: min(100% - 32px, 1100px);
+  margin: 24px auto 40px;
+  color: var(--green);
+}
+
+* { box-sizing: border-box; }
+button, input, select { font: inherit; }
+
+/* Kopf */
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+h1 {
+  margin: 0 0 28px;
+  font: bold clamp(30px, 7vw, 42px) Georgia, serif;
+}
+
+/* Zwei Karten nebeneinander */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.card {
+  padding: 27px;
+  background: #f3eee1;
+  border: 1px solid #dacdc0;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(60, 50, 20, 0.12);
+}
+
+h2 { margin: 0 0 20px; font-size: 20px; font-weight: 500; }
+
+/* Dropdown-Zeile */
+.row { display: flex; gap: 12px; }
+
+select {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  color: var(--green);
+  background: #fdfbf5;
+  border: 1px solid #cdd1c9;
+  border-radius: 14px;
+}
+
+/* Formulare */
+form { display: flex; flex-direction: column; }
+label { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #3e554a; }
+
+input {
+  margin-bottom: 14px;
+  padding: 13px 16px;
+  color: var(--green);
+  background: #fdfbf5;
+  border: 1px solid #cdd1c9;
+  border-radius: 14px;
+}
+
+input::placeholder { color: #8d9a91; }
+select:focus, input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+
+/* Buttons */
+button { padding: 12px 18px; font-weight: 600; color: #f5efe3; border: 0; border-radius: 14px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.green { background: var(--green); }
+.brown { background: var(--brown); }
+.outline { color: #3e554a; background: transparent; border: 1px solid #cdd1c9; }
+.add { align-self: flex-end; }
+
+/* Formular "Neuer Parcours" */
+.new-parcours { margin-top: 20px; padding-top: 20px; border-top: 1px solid #d4d3c5; }
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+.two-cols { display: flex; gap: 16px; }
+.field { display: flex; flex-direction: column; }
+.city { flex: 1; min-width: 0; }
+.zip { width: 150px; }
+.buttons { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* Liste der Schützen */
+.archers { margin: 8px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid #d4d3c5; }
+
+.archers li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: #eae2d0;
+  border: 1px solid #d6d2bf;
+  border-radius: 14px;
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
+li:nth-child(even) .dot { background: var(--green); }
+.name { flex: 1; font-size: 14px; color: #657567; }
+
+.trash { padding: 4px; background: none; }
+.trash svg { display: block; width: 20px; height: 20px; fill: none; stroke: #662e1d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Spielen */
+.actions { display: flex; justify-content: flex-end; margin-top: 28px; }
+.play { padding: 15px 34px; font-size: 17px; }
+
+/* Handy */
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; gap: 20px; }
+  .card { padding: 20px; border-radius: 22px; }
+  .zip { width: 110px; }
+  .play { width: 100%; }
+}

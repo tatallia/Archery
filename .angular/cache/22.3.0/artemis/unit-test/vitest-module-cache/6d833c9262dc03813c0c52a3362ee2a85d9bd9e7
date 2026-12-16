@@ -1,0 +1,350 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormControl","FormGroup","ReactiveFormsModule","Validators"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs");
+
+// src/app/pages/login/login.spec.ts
+
+// src/app/pages/login/login.ts
+
+
+
+
+function Login_Conditional_18_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_4__.ɵɵgetCurrentView();
+		__vite_ssr_import_4__.ɵɵelementStart(0, "form", 14);
+		__vite_ssr_import_4__.ɵɵlistener("ngSubmit", function Login_Conditional_18_Template_form_ngSubmit_0_listener() {
+			__vite_ssr_import_4__.ɵɵrestoreView(_r1);
+			const ctx_r1 = __vite_ssr_import_4__.ɵɵnextContext();
+			return __vite_ssr_import_4__.ɵɵresetView(ctx_r1.onLogin());
+		});
+		__vite_ssr_import_4__.ɵɵelementStart(1, "label", 15);
+		__vite_ssr_import_4__.ɵɵtext(2, "E-Mail oder Benutzername");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(3, "input", 16);
+		__vite_ssr_import_4__.ɵɵcontrolCreate();
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(4, "label", 17);
+		__vite_ssr_import_4__.ɵɵtext(5, "Passwort");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(6, "input", 18);
+		__vite_ssr_import_4__.ɵɵcontrolCreate();
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(7, "button", 19);
+		__vite_ssr_import_4__.ɵɵtext(8, "Anmelden & Starten");
+		__vite_ssr_import_4__.ɵɵelementEnd()();
+	};
+	if (rf & 2) {
+		const ctx_r1 = __vite_ssr_import_4__.ɵɵnextContext();
+		__vite_ssr_import_4__.ɵɵproperty("formGroup", ctx_r1.loginForm);
+		__vite_ssr_import_4__.ɵɵadvance(3);
+		__vite_ssr_import_4__.ɵɵcontrol();
+		__vite_ssr_import_4__.ɵɵadvance(3);
+		__vite_ssr_import_4__.ɵɵcontrol();
+		__vite_ssr_import_4__.ɵɵadvance();
+		__vite_ssr_import_4__.ɵɵproperty("disabled", ctx_r1.loginForm.invalid);
+	}
+}
+function Login_Conditional_19_Conditional_10_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "p", 26);
+		__vite_ssr_import_4__.ɵɵtext(1, "Das Passwort muss mindestens 6 Zeichen lang sein.");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+function Login_Conditional_19_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r3 = __vite_ssr_import_4__.ɵɵgetCurrentView();
+		__vite_ssr_import_4__.ɵɵelementStart(0, "form", 14);
+		__vite_ssr_import_4__.ɵɵlistener("ngSubmit", function Login_Conditional_19_Template_form_ngSubmit_0_listener() {
+			__vite_ssr_import_4__.ɵɵrestoreView(_r3);
+			const ctx_r1 = __vite_ssr_import_4__.ɵɵnextContext();
+			return __vite_ssr_import_4__.ɵɵresetView(ctx_r1.onRegister());
+		});
+		__vite_ssr_import_4__.ɵɵelementStart(1, "label", 20);
+		__vite_ssr_import_4__.ɵɵtext(2, "Benutzername");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(3, "input", 21);
+		__vite_ssr_import_4__.ɵɵcontrolCreate();
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(4, "label", 22);
+		__vite_ssr_import_4__.ɵɵtext(5, "E-Mail");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(6, "input", 23);
+		__vite_ssr_import_4__.ɵɵcontrolCreate();
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(7, "label", 24);
+		__vite_ssr_import_4__.ɵɵtext(8, "Passwort");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵelementStart(9, "input", 25);
+		__vite_ssr_import_4__.ɵɵcontrolCreate();
+		__vite_ssr_import_4__.ɵɵelementEnd();
+		__vite_ssr_import_4__.ɵɵconditionalCreate(10, Login_Conditional_19_Conditional_10_Template, 2, 0, "p", 26);
+		__vite_ssr_import_4__.ɵɵelementStart(11, "button", 19);
+		__vite_ssr_import_4__.ɵɵtext(12, "Registrieren & Starten");
+		__vite_ssr_import_4__.ɵɵelementEnd()();
+	};
+	if (rf & 2) {
+		const ctx_r1 = __vite_ssr_import_4__.ɵɵnextContext();
+		__vite_ssr_import_4__.ɵɵproperty("formGroup", ctx_r1.registerForm);
+		__vite_ssr_import_4__.ɵɵadvance(3);
+		__vite_ssr_import_4__.ɵɵcontrol();
+		__vite_ssr_import_4__.ɵɵadvance(3);
+		__vite_ssr_import_4__.ɵɵcontrol();
+		__vite_ssr_import_4__.ɵɵadvance(3);
+		__vite_ssr_import_4__.ɵɵcontrol();
+		__vite_ssr_import_4__.ɵɵadvance();
+		__vite_ssr_import_4__.ɵɵconditional(ctx_r1.registerForm.controls.password.touched && ctx_r1.registerForm.controls.password.invalid ? 10 : -1);
+		__vite_ssr_import_4__.ɵɵadvance();
+		__vite_ssr_import_4__.ɵɵproperty("disabled", ctx_r1.registerForm.invalid);
+	}
+}
+var Login = class _Login {
+	// true = Tab "Anmelden", false = Tab "Registrieren"
+	isLogin = true;
+	// Beim Anmelden reicht E-Mail ODER Benutzername, deshalb nur "required"
+	loginForm = new __vite_ssr_import_3__.FormGroup({
+		identifier: new __vite_ssr_import_3__.FormControl("", [__vite_ssr_import_3__.Validators.required]),
+		password: new __vite_ssr_import_3__.FormControl("", [__vite_ssr_import_3__.Validators.required])
+	});
+	registerForm = new __vite_ssr_import_3__.FormGroup({
+		username: new __vite_ssr_import_3__.FormControl("", [__vite_ssr_import_3__.Validators.required]),
+		email: new __vite_ssr_import_3__.FormControl("", [__vite_ssr_import_3__.Validators.required, __vite_ssr_import_3__.Validators.email]),
+		password: new __vite_ssr_import_3__.FormControl("", [__vite_ssr_import_3__.Validators.required, __vite_ssr_import_3__.Validators.minLength(6)])
+	});
+	// "Demo-Zugang ausfüllen": trägt Beispieldaten in das Formular ein
+	fillDemo() {
+		this.loginForm.patchValue({
+			identifier: "anna.berger@artemis.at",
+			password: "demo1234"
+		});
+	}
+	onLogin() {
+		if (this.loginForm.invalid) {
+			return;
+		};
+		const data = this.loginForm.value;
+		console.log("Login with:", data);
+	}
+	onRegister() {
+		if (this.registerForm.invalid) {
+			return;
+		};
+		const data = this.registerForm.value;
+		console.log("Register with:", data);
+	}
+	playAsGuest() {
+		console.log("Start as guest");
+	}
+	static ɵfac = function Login_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Login)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _Login,
+		selectors: [["app-login"]],
+		decls: 25,
+		vars: 5,
+		consts: [
+			[1, "card"],
+			[1, "branding"],
+			[1, "logo"],
+			[
+				"viewBox",
+				"0 0 24 24",
+				1,
+				"logo-icon"
+			],
+			["d", "M3 12h16"],
+			["d", "M14 7l5 5-5 5"],
+			["d", "M3 12l-1-4M3 12l-1 4M7 12l-1-4M7 12l-1 4"],
+			[1, "tagline"],
+			[1, "description"],
+			[1, "tabs"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			[3, "formGroup"],
+			[1, "divider"],
+			[
+				"type",
+				"button",
+				1,
+				"guest",
+				3,
+				"click"
+			],
+			[
+				3,
+				"ngSubmit",
+				"formGroup"
+			],
+			["for", "identifier"],
+			[
+				"id",
+				"identifier",
+				"type",
+				"text",
+				"formControlName",
+				"identifier",
+				"placeholder",
+				"anna.berger@artemis.at"
+			],
+			["for", "login-password"],
+			[
+				"id",
+				"login-password",
+				"type",
+				"password",
+				"formControlName",
+				"password",
+				"placeholder",
+				"••••••••"
+			],
+			[
+				"type",
+				"submit",
+				1,
+				"primary",
+				3,
+				"disabled"
+			],
+			["for", "username"],
+			[
+				"id",
+				"username",
+				"type",
+				"text",
+				"formControlName",
+				"username",
+				"placeholder",
+				"anna.berger"
+			],
+			["for", "email"],
+			[
+				"id",
+				"email",
+				"type",
+				"email",
+				"formControlName",
+				"email",
+				"placeholder",
+				"anna.berger@artemis.at"
+			],
+			["for", "register-password"],
+			[
+				"id",
+				"register-password",
+				"type",
+				"password",
+				"formControlName",
+				"password",
+				"placeholder",
+				"mind. 6 Zeichen"
+			],
+			[1, "error"]
+		],
+		template: function Login_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelementStart(0, "div", 0)(1, "div", 1)(2, "div", 2);
+				__vite_ssr_import_4__.ɵɵnamespaceSVG();
+				__vite_ssr_import_4__.ɵɵelementStart(3, "svg", 3);
+				__vite_ssr_import_4__.ɵɵelement(4, "path", 4)(5, "path", 5)(6, "path", 6);
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+				__vite_ssr_import_4__.ɵɵnamespaceHTML();
+				__vite_ssr_import_4__.ɵɵelementStart(7, "p", 7);
+				__vite_ssr_import_4__.ɵɵtext(8, "3D-Bogenschiessen digital");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(9, "h1");
+				__vite_ssr_import_4__.ɵɵtext(10, "ARTEMIS");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(11, "p", 8);
+				__vite_ssr_import_4__.ɵɵtext(12, " Melde dich an, um deine Runden dauerhaft in der Match-History zu sichern – oder starte direkt als Gast. ");
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+				__vite_ssr_import_4__.ɵɵelementStart(13, "div", 9)(14, "button", 10);
+				__vite_ssr_import_4__.ɵɵlistener("click", function Login_Template_button_click_14_listener() {
+					return ctx.isLogin = true;
+				});
+				__vite_ssr_import_4__.ɵɵtext(15, "Anmelden");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(16, "button", 10);
+				__vite_ssr_import_4__.ɵɵlistener("click", function Login_Template_button_click_16_listener() {
+					return ctx.isLogin = false;
+				});
+				__vite_ssr_import_4__.ɵɵtext(17, "Registrieren");
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+				__vite_ssr_import_4__.ɵɵconditionalCreate(18, Login_Conditional_18_Template, 9, 2, "form", 11)(19, Login_Conditional_19_Template, 13, 3, "form", 11);
+				__vite_ssr_import_4__.ɵɵelementStart(20, "div", 12)(21, "span");
+				__vite_ssr_import_4__.ɵɵtext(22, "ODER");
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+				__vite_ssr_import_4__.ɵɵelementStart(23, "button", 13);
+				__vite_ssr_import_4__.ɵɵlistener("click", function Login_Template_button_click_23_listener() {
+					return ctx.playAsGuest();
+				});
+				__vite_ssr_import_4__.ɵɵtext(24, "Ohne Anmeldung spielen");
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance(14);
+				__vite_ssr_import_4__.ɵɵclassProp("active", ctx.isLogin);
+				__vite_ssr_import_4__.ɵɵadvance(2);
+				__vite_ssr_import_4__.ɵɵclassProp("active", !ctx.isLogin);
+				__vite_ssr_import_4__.ɵɵadvance(2);
+				__vite_ssr_import_4__.ɵɵconditional(ctx.isLogin ? 18 : 19);
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_3__.ReactiveFormsModule,
+			__vite_ssr_import_5__.ɵNgNoValidate,
+			__vite_ssr_import_5__.DefaultValueAccessor,
+			__vite_ssr_import_5__.NgControlStatus,
+			__vite_ssr_import_5__.NgControlStatusGroup,
+			__vite_ssr_import_5__.FormGroupDirective,
+			__vite_ssr_import_5__.FormControlName
+		],
+		styles: ["\n[_nghost-%COMP%] {\n  --%NS%green: #1f3a2e;\n  --%NS%brown: #6b2a1c;\n  --%NS%line: #d6c9aa;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  padding: 4px 8px;\n  color: var(--%NS%green);\n  font-family:\n    system-ui,\n    \"Segoe UI\",\n    sans-serif;\n}\n*[_ngcontent-%COMP%] {\n  box-sizing: border-box;\n}\nbutton[_ngcontent-%COMP%], \ninput[_ngcontent-%COMP%] {\n  font: inherit;\n}\n.card[_ngcontent-%COMP%] {\n  width: 100%;\n  max-width: 430px;\n  padding: 12px 20px;\n  background: #f7f0e4;\n  border-radius: 18px;\n  text-align: center;\n}\n.logo[_ngcontent-%COMP%] {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  margin: 0 auto 4px;\n  border-radius: 50%;\n  background: var(--%NS%green);\n  color: #f7f0e4;\n}\n.logo-icon[_ngcontent-%COMP%] {\n  width: 20px;\n  height: 20px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.tagline[_ngcontent-%COMP%] {\n  margin: 0 0 2px;\n  font-size: 10px;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: var(--%NS%brown);\n}\nh1[_ngcontent-%COMP%] {\n  margin: 0 0 3px;\n  font: bold 30px Georgia, serif;\n  letter-spacing: 0.04em;\n}\n.description[_ngcontent-%COMP%] {\n  margin: 0 0 8px;\n  font-size: 12px;\n  line-height: 1.25;\n  color: #5b6b60;\n}\n.tabs[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 4px;\n  padding: 3px;\n  margin-bottom: 8px;\n  background: #e9e0cb;\n  border: 1px solid var(--%NS%line);\n  border-radius: 12px;\n}\n.tabs[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  flex: 1;\n  padding: 6px;\n  font-size: 14px;\n  font-weight: 600;\n  color: #4d5e52;\n  background: none;\n  border: 0;\n  border-radius: 9px;\n  cursor: pointer;\n}\n.tabs[_ngcontent-%COMP%]   .active[_ngcontent-%COMP%] {\n  background: var(--%NS%green);\n  color: #f7f0e4;\n}\nform[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  text-align: left;\n}\nlabel[_ngcontent-%COMP%] {\n  margin-bottom: 2px;\n  font-size: 12px;\n  font-weight: 600;\n  color: #3f5446;\n}\ninput[_ngcontent-%COMP%] {\n  margin-bottom: 6px;\n  padding: 7px 10px;\n  font-size: 14px;\n  color: var(--%NS%green);\n  background: #fcfaf4;\n  border: 1px solid #d9d3c3;\n  border-radius: 10px;\n}\ninput[_ngcontent-%COMP%]::placeholder {\n  color: #9aa0a6;\n}\ninput[_ngcontent-%COMP%]:focus {\n  outline: 2px solid var(--%NS%green);\n  outline-offset: 1px;\n}\n.error[_ngcontent-%COMP%] {\n  margin: -2px 0 6px;\n  font-size: 12px;\n  color: #a12d1a;\n}\n.link[_ngcontent-%COMP%] {\n  align-self: flex-start;\n  margin-bottom: 14px;\n  padding: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--%NS%brown);\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.primary[_ngcontent-%COMP%], \n.guest[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  border-radius: 10px;\n  cursor: pointer;\n}\n.primary[_ngcontent-%COMP%] {\n  color: #f7f0e4;\n  background: var(--%NS%green);\n  border: 0;\n}\n.primary[_ngcontent-%COMP%]:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.guest[_ngcontent-%COMP%] {\n  color: var(--%NS%brown);\n  background: #ede4d2;\n  border: 1px solid #c9b79a;\n}\n.divider[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  margin: 7px 0;\n  font-size: 11px;\n  letter-spacing: 0.1em;\n  color: #7b8179;\n}\n.divider[_ngcontent-%COMP%]::before, \n.divider[_ngcontent-%COMP%]::after {\n  content: \"\";\n  flex: 1;\n  height: 1px;\n  background: var(--%NS%line);\n}\n.divider[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  padding: 2px 10px;\n  background: #f1e9d9;\n  border-radius: 999px;\n}\n@media (max-width: 600px) {\n  .card[_ngcontent-%COMP%] {\n    min-height: min(78vh, calc(100vh - 96px));\n    min-height: min(78dvh, calc(100dvh - 96px));\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 20px;\n  }\n  .branding[_ngcontent-%COMP%] {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n  }\n  .logo[_ngcontent-%COMP%] {\n    width: 44px;\n    height: 44px;\n    margin-bottom: 6px;\n  }\n  .logo-icon[_ngcontent-%COMP%] {\n    width: 22px;\n    height: 22px;\n  }\n  .tagline[_ngcontent-%COMP%] {\n    font-size: 11px;\n  }\n  h1[_ngcontent-%COMP%] {\n    margin-bottom: 6px;\n    font-size: 32px;\n  }\n  .description[_ngcontent-%COMP%] {\n    margin-bottom: 0;\n    font-size: 13px;\n    line-height: 1.4;\n  }\n  .tabs[_ngcontent-%COMP%] {\n    margin-bottom: 0;\n    padding: 4px;\n  }\n  .tabs[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n    padding: 9px;\n  }\n  label[_ngcontent-%COMP%] {\n    margin-bottom: 4px;\n    font-size: 13px;\n  }\n  input[_ngcontent-%COMP%] {\n    margin-bottom: 8px;\n    padding: 8px 10px;\n    font-size: 14px;\n  }\n  .primary[_ngcontent-%COMP%], \n   .guest[_ngcontent-%COMP%] {\n    padding: 10px;\n    font-size: 15px;\n  }\n  .divider[_ngcontent-%COMP%] {\n    margin: 0;\n    font-size: 12px;\n  }\n  .divider[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n    padding: 3px 10px;\n  }\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(Login, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-login",
+			standalone: true,
+			imports: [__vite_ssr_import_3__.ReactiveFormsModule],
+			template: "<div class=\"card\">\n  <div class=\"branding\">\n    <div class=\"logo\">\n      <svg class=\"logo-icon\" viewBox=\"0 0 24 24\">\n        <path d=\"M3 12h16\" />\n        <path d=\"M14 7l5 5-5 5\" />\n        <path d=\"M3 12l-1-4M3 12l-1 4M7 12l-1-4M7 12l-1 4\" />\n      </svg>\n    </div>\n\n    <p class=\"tagline\">3D-Bogenschiessen digital</p>\n    <h1>ARTEMIS</h1>\n    <p class=\"description\">\n      Melde dich an, um deine Runden dauerhaft in der Match-History zu sichern – oder starte direkt als Gast.\n    </p>\n  </div>\n\n  <!-- Tabs zum Umschalten -->\n  <div class=\"tabs\">\n    <button type=\"button\" [class.active]=\"isLogin\" (click)=\"isLogin = true\">Anmelden</button>\n    <button type=\"button\" [class.active]=\"!isLogin\" (click)=\"isLogin = false\">Registrieren</button>\n  </div>\n\n  @if (isLogin) {\n    <form [formGroup]=\"loginForm\" (ngSubmit)=\"onLogin()\">\n      <label for=\"identifier\">E-Mail oder Benutzername</label>\n      <input id=\"identifier\" type=\"text\" formControlName=\"identifier\" placeholder=\"anna.berger@artemis.at\" />\n\n      <label for=\"login-password\">Passwort</label>\n      <input id=\"login-password\" type=\"password\" formControlName=\"password\" placeholder=\"••••••••\" />\n\n      <button type=\"submit\" class=\"primary\" [disabled]=\"loginForm.invalid\">Anmelden &amp; Starten</button>\n    </form>\n  } @else {\n    <form [formGroup]=\"registerForm\" (ngSubmit)=\"onRegister()\">\n      <label for=\"username\">Benutzername</label>\n      <input id=\"username\" type=\"text\" formControlName=\"username\" placeholder=\"anna.berger\" />\n\n      <label for=\"email\">E-Mail</label>\n      <input id=\"email\" type=\"email\" formControlName=\"email\" placeholder=\"anna.berger@artemis.at\" />\n\n      <label for=\"register-password\">Passwort</label>\n      <input id=\"register-password\" type=\"password\" formControlName=\"password\" placeholder=\"mind. 6 Zeichen\" />\n\n      @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {\n        <p class=\"error\">Das Passwort muss mindestens 6 Zeichen lang sein.</p>\n      }\n\n      <button type=\"submit\" class=\"primary\" [disabled]=\"registerForm.invalid\">Registrieren &amp; Starten</button>\n    </form>\n  }\n\n  <div class=\"divider\"><span>ODER</span></div>\n\n  <button type=\"button\" class=\"guest\" (click)=\"playAsGuest()\">Ohne Anmeldung spielen</button>\n</div>",
+			styles: ["/* src/app/pages/login/login.css */\n:host {\n  --green: #1f3a2e;\n  --brown: #6b2a1c;\n  --line: #d6c9aa;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  padding: 4px 8px;\n  color: var(--green);\n  font-family:\n    system-ui,\n    \"Segoe UI\",\n    sans-serif;\n}\n* {\n  box-sizing: border-box;\n}\nbutton,\ninput {\n  font: inherit;\n}\n.card {\n  width: 100%;\n  max-width: 430px;\n  padding: 12px 20px;\n  background: #f7f0e4;\n  border-radius: 18px;\n  text-align: center;\n}\n.logo {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  margin: 0 auto 4px;\n  border-radius: 50%;\n  background: var(--green);\n  color: #f7f0e4;\n}\n.logo-icon {\n  width: 20px;\n  height: 20px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.tagline {\n  margin: 0 0 2px;\n  font-size: 10px;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: var(--brown);\n}\nh1 {\n  margin: 0 0 3px;\n  font: bold 30px Georgia, serif;\n  letter-spacing: 0.04em;\n}\n.description {\n  margin: 0 0 8px;\n  font-size: 12px;\n  line-height: 1.25;\n  color: #5b6b60;\n}\n.tabs {\n  display: flex;\n  gap: 4px;\n  padding: 3px;\n  margin-bottom: 8px;\n  background: #e9e0cb;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n}\n.tabs button {\n  flex: 1;\n  padding: 6px;\n  font-size: 14px;\n  font-weight: 600;\n  color: #4d5e52;\n  background: none;\n  border: 0;\n  border-radius: 9px;\n  cursor: pointer;\n}\n.tabs .active {\n  background: var(--green);\n  color: #f7f0e4;\n}\nform {\n  display: flex;\n  flex-direction: column;\n  text-align: left;\n}\nlabel {\n  margin-bottom: 2px;\n  font-size: 12px;\n  font-weight: 600;\n  color: #3f5446;\n}\ninput {\n  margin-bottom: 6px;\n  padding: 7px 10px;\n  font-size: 14px;\n  color: var(--green);\n  background: #fcfaf4;\n  border: 1px solid #d9d3c3;\n  border-radius: 10px;\n}\ninput::placeholder {\n  color: #9aa0a6;\n}\ninput:focus {\n  outline: 2px solid var(--green);\n  outline-offset: 1px;\n}\n.error {\n  margin: -2px 0 6px;\n  font-size: 12px;\n  color: #a12d1a;\n}\n.link {\n  align-self: flex-start;\n  margin-bottom: 14px;\n  padding: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--brown);\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.primary,\n.guest {\n  width: 100%;\n  padding: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  border-radius: 10px;\n  cursor: pointer;\n}\n.primary {\n  color: #f7f0e4;\n  background: var(--green);\n  border: 0;\n}\n.primary:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.guest {\n  color: var(--brown);\n  background: #ede4d2;\n  border: 1px solid #c9b79a;\n}\n.divider {\n  display: flex;\n  align-items: center;\n  margin: 7px 0;\n  font-size: 11px;\n  letter-spacing: 0.1em;\n  color: #7b8179;\n}\n.divider::before,\n.divider::after {\n  content: \"\";\n  flex: 1;\n  height: 1px;\n  background: var(--line);\n}\n.divider span {\n  padding: 2px 10px;\n  background: #f1e9d9;\n  border-radius: 999px;\n}\n@media (max-width: 600px) {\n  .card {\n    min-height: min(78vh, calc(100vh - 96px));\n    min-height: min(78dvh, calc(100dvh - 96px));\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 20px;\n  }\n  .branding {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n  }\n  .logo {\n    width: 44px;\n    height: 44px;\n    margin-bottom: 6px;\n  }\n  .logo-icon {\n    width: 22px;\n    height: 22px;\n  }\n  .tagline {\n    font-size: 11px;\n  }\n  h1 {\n    margin-bottom: 6px;\n    font-size: 32px;\n  }\n  .description {\n    margin-bottom: 0;\n    font-size: 13px;\n    line-height: 1.4;\n  }\n  .tabs {\n    margin-bottom: 0;\n    padding: 4px;\n  }\n  .tabs button {\n    padding: 9px;\n  }\n  label {\n    margin-bottom: 4px;\n    font-size: 13px;\n  }\n  input {\n    margin-bottom: 8px;\n    padding: 8px 10px;\n    font-size: 14px;\n  }\n  .primary,\n  .guest {\n    padding: 10px;\n    font-size: 15px;\n  }\n  .divider {\n    margin: 0;\n    font-size: 12px;\n  }\n  .divider span {\n    padding: 3px 10px;\n  }\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(Login, {
+		className: "Login",
+		filePath: "src/app/pages/login/login.ts",
+		lineNumber: 11
+	});
+})();
+// src/app/pages/login/login.spec.ts
+describe("Login", () => {
+	let component;
+	let fixture;
+	beforeEach(async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({ imports: [Login] }).compileComponents();
+		fixture = __vite_ssr_import_1__.TestBed.createComponent(Login);
+		component = fixture.componentInstance;
+		await fixture.whenStable();
+	});
+	it("should create", () => {
+		expect(component).toBeTruthy();
+	});
+});
+//# debugId=f61d93e2-7fd7-5b3e-bbea-8edab423b8e0
+//# sourceMappingURL=spec-app-pages-login-login.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3NwYXJpL0JlcnVmc3NjaHVsZS9QUC9BcmNoZXJ5L3NyYy9hcHAvcGFnZXMvbG9naW4vbG9naW4uc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL2Zvcm1zLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275controlCreate","\\u0275\\u0275property","\\u0275\\u0275advance","\\u0275\\u0275control","\\u0275\\u0275conditionalCreate","\\u0275\\u0275conditional","\\u0275\\u0275element","\\u0275\\u0275classProp","\\u0275NgNoValidate"],"ignoreList":[],"sources":["login.spec.ts","login.ts","login.html"],"sourcesContent":["import { ComponentFixture, TestBed } from '@angular/core/testing';\nimport { Login } from './login';\n\ndescribe('Login', () => {\n  let component: Login;\n  let fixture: ComponentFixture<Login>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [Login],\n    }).compileComponents();\n\n    fixture = TestBed.createComponent(Login);\n    component = fixture.componentInstance;\n    await fixture.whenStable();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n","import { Component } from '@angular/core';\nimport { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';\n\n@Component({\n  selector: 'app-login',\n  standalone: true,\n  imports: [ReactiveFormsModule],\n  templateUrl: './login.html',\n  styleUrl: './login.css',\n})\nexport class Login {\n  // true = Tab \"Anmelden\", false = Tab \"Registrieren\"\n  isLogin = true;\n\n  // Beim Anmelden reicht E-Mail ODER Benutzername, deshalb nur \"required\"\n  loginForm = new FormGroup({\n    identifier: new FormControl('', [Validators.required]),\n    password: new FormControl('', [Validators.required]),\n  });\n\n  registerForm = new FormGroup({\n    username: new FormControl('', [Validators.required]),\n    email: new FormControl('', [Validators.required, Validators.email]),\n    password: new FormControl('', [Validators.required, Validators.minLength(6)]),\n  });\n\n  // \"Demo-Zugang ausfüllen\": trägt Beispieldaten in das Formular ein\n  fillDemo() {\n    this.loginForm.patchValue({\n      identifier: 'anna.berger@artemis.at',\n      password: 'demo1234',\n    });\n  }\n\n  onLogin() {\n    if (this.loginForm.invalid) {\n      return;\n    }\n    const data = this.loginForm.value;\n    console.log('Login with:', data);\n    // Später: this.authService.login(data)\n  }\n\n  onRegister() {\n    if (this.registerForm.invalid) {\n      return;\n    }\n    const data = this.registerForm.value;\n    console.log('Register with:', data);\n    // Später: this.authService.register(data)\n  }\n\n  playAsGuest() {\n    console.log('Start as guest');\n    // Später: zur Spielseite navigieren\n  }\n}","<div class=\"card\">\n  <div class=\"branding\">\n    <div class=\"logo\">\n      <svg class=\"logo-icon\" viewBox=\"0 0 24 24\">\n        <path d=\"M3 12h16\" />\n        <path d=\"M14 7l5 5-5 5\" />\n        <path d=\"M3 12l-1-4M3 12l-1 4M7 12l-1-4M7 12l-1 4\" />\n      </svg>\n    </div>\n\n    <p class=\"tagline\">3D-Bogenschiessen digital</p>\n    <h1>ARTEMIS</h1>\n    <p class=\"description\">\n      Melde dich an, um deine Runden dauerhaft in der Match-History zu sichern – oder starte direkt als Gast.\n    </p>\n  </div>\n\n  <!-- Tabs zum Umschalten -->\n  <div class=\"tabs\">\n    <button type=\"button\" [class.active]=\"isLogin\" (click)=\"isLogin = true\">Anmelden</button>\n    <button type=\"button\" [class.active]=\"!isLogin\" (click)=\"isLogin = false\">Registrieren</button>\n  </div>\n\n  @if (isLogin) {\n    <form [formGroup]=\"loginForm\" (ngSubmit)=\"onLogin()\">\n      <label for=\"identifier\">E-Mail oder Benutzername</label>\n      <input id=\"identifier\" type=\"text\" formControlName=\"identifier\" placeholder=\"anna.berger@artemis.at\" />\n\n      <label for=\"login-password\">Passwort</label>\n      <input id=\"login-password\" type=\"password\" formControlName=\"password\" placeholder=\"••••••••\" />\n\n      <button type=\"submit\" class=\"primary\" [disabled]=\"loginForm.invalid\">Anmelden &amp; Starten</button>\n    </form>\n  } @else {\n    <form [formGroup]=\"registerForm\" (ngSubmit)=\"onRegister()\">\n      <label for=\"username\">Benutzername</label>\n      <input id=\"username\" type=\"text\" formControlName=\"username\" placeholder=\"anna.berger\" />\n\n      <label for=\"email\">E-Mail</label>\n      <input id=\"email\" type=\"email\" formControlName=\"email\" placeholder=\"anna.berger@artemis.at\" />\n\n      <label for=\"register-password\">Passwort</label>\n      <input id=\"register-password\" type=\"password\" formControlName=\"password\" placeholder=\"mind. 6 Zeichen\" />\n\n      @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {\n        <p class=\"error\">Das Passwort muss mindestens 6 Zeichen lang sein.</p>\n      }\n\n      <button type=\"submit\" class=\"primary\" [disabled]=\"registerForm.invalid\">Registrieren &amp; Starten</button>\n    </form>\n  }\n\n  <div class=\"divider\"><span>ODER</span></div>\n\n  <button type=\"button\" class=\"guest\" (click)=\"playAsGuest()\">Ohne Anmeldung spielen</button>\n</div>"],"file":"/src/app/pages/login/login.spec.ts"}

@@ -1,0 +1,1 @@
+{"version":1,"projects":{"artemis":{"files":{"src/app/app.spec.ts":{"failed":true,"duration":82.92039999999997,"lastRun":1797411374451,"failedTests":["App > should render title"]},"src/app/pages/login/login.spec.ts":{"failed":false,"duration":109.59680000000003,"lastRun":1797411374451}}}}}
