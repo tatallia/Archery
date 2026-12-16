@@ -12,13 +12,14 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
 
     public async Task<EventStatistics?> GetEventStatisticsAsync(int eventId, CancellationToken cancellationToken)
     {
-        var eventEntity = await context.Events.AsNoTracking()
+        var eventEntity = await context.Events
+            .AsNoTracking()
             .Include(item => item.ArcheryTrail)
             .Include(item => item.PlayerEvents!)
                 .ThenInclude(item => item.Player)
             .Include(item => item.PlayerEvents!)
                 .ThenInclude(item => item.Scores!)
-                .ThenInclude(item => item.Rating)
+                    .ThenInclude(item => item.Rating)
             .AsSplitQuery()
             .FirstOrDefaultAsync(item => item.Id == eventId, cancellationToken);
 
@@ -59,14 +60,15 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
             AveragePointsPerArrow = Divide(totalPoints, arrowCount),
             FirstArrowHitPercentage = FirstArrowPercentage(allScores),
             ProgressPercentage = Percentage(allScores.Length, totalRounds),
-            LeaderPlayerIds = scoredPlayers.Where(item => item.TotalPoints == highestScore).Select(item => item.PlayerId).ToArray(),
+            LeaderPlayerIds = [.. scoredPlayers.Where(item => item.TotalPoints == highestScore).Select(item => item.PlayerId)],
             Players = playerStatistics
         };
     }
 
     public async Task<PlayerStatistics?> GetPlayerStatisticsAsync(int playerId, CancellationToken cancellationToken)
     {
-        var player = await context.Players.AsNoTracking()
+        var player = await context.Players
+            .AsNoTracking()
             .Include(item => item.PlayerEvents!)
                 .ThenInclude(item => item.Scores!)
                 .ThenInclude(item => item.Rating)
@@ -152,6 +154,7 @@ public class StatisticsRepository(ArcheryContext context) : IStatisticsRepositor
         var trail = eventEntity.ArcheryTrail!;
         var scores = (playerEvent.Scores ?? []).ToArray();
         var totalPoints = scores.Sum(item => item.Rating!.Points);
+
         return new PlayerEventStatistics
         {
             EventId = eventEntity.Id,

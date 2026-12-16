@@ -27,7 +27,6 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- ------------------------------------------------------------
 -- 1) Spieler (7 Stueck)
 --    Id 6: hat noch an keinem Event teilgenommen
---    Id 7: geloeschter Spieler (anonymisiert, ohne E-Mail)
 -- ------------------------------------------------------------
 INSERT INTO player (id, email, first_name, last_name, nick_name) VALUES
 (1, 'anna.huber@example.com',     'Anna',   'Huber',   'RobinH'),

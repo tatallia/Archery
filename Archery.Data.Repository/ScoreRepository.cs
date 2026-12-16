@@ -215,6 +215,7 @@ public class ScoreRepository(ArcheryContext context) : IScoreRepository
             .Where(rating => rating.Points == score.Points)
             .Select(rating => (int?)rating.Id)
             .SingleOrDefaultAsync(cancellationToken);
+
         if (ratingId is null)
         {
             var validPoints = await context.Ratings.OrderBy(rating => rating.Points)
