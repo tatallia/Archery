@@ -10,6 +10,11 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddRepositories(this IServiceCollection services)
     {
         services.AddScoped<IArcheryTrailRepository, ArcheryTrailRepository>();
+        services.AddScoped<IEventRepository, EventRepository>();
+        services.AddScoped<IPlayerEventRepository, PlayerEventRepository>();
+        services.AddScoped<IPlayerRepository, PlayerRepository>();
+        services.AddScoped<IScoreRepository, ScoreRepository>();
+        services.AddScoped<IStatisticsRepository, StatisticsRepository>();
 
         return services;
     }

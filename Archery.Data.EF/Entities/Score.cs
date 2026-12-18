@@ -17,7 +17,9 @@ public class Score : IAmIdentifiableById
 
     public int PlayerEventId { get; set; }
 
-    public int Points { get; set; }
+    public Rating? Rating { get; set; }
+
+    public int RatingId { get; set; }
 
     #endregion
 
@@ -37,9 +39,10 @@ public class Score : IAmIdentifiableById
             builder.HasIndex(t => new { t.PlayerEventId, t.AnimalNumber })
                    .IsUnique();
 
-            builder.ToTable(t => t.HasCheckConstraint(
-                "CK_Target_Points",
-                "Points IN (0, 4, 6, 8, 10, 12, 14, 16, 18, 20)"));
+            builder.HasOne(t => t.Rating)
+                   .WithMany(rating => rating.Scores)
+                   .HasForeignKey(t => t.RatingId)
+                   .OnDelete(DeleteBehavior.Restrict);
         }
 
         #endregion
