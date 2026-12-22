@@ -1,8 +1,67 @@
 <app-card>
-    <h1>Round 1</h1>
+    <div class="card-header">
+        <h1>Round {{currentRound}}</h1>
+    </div>
+
+     <h2>Spieler</h2>
     @for (player of players; track $index;) {
-    <div class="player-tag" [class.selected]="selectedPlayer === player" [style.background-color]="colorRandomizer()" (click)="onPlayerClick(player)">
-        <span class="player-nickname">{{player}}</span>
+    <div class="tag" [class.selected]="selectedPlayer === player" [style.background-color]="colorRandomizer()" (click)="onPlayerClick(player)">
+        <span class="tag-text">{{player}}</span>
     </div>
     }
+
+    <h2>Pfeilnummer</h2>
+    @for (arrow of arrows; track $index;) {
+    <div class="tag" [class.selected]="selectedArrowNumber === arrow" (click)="onArrowClick(arrow)">
+        <span class="tag-text">{{arrow}}</span>
+    </div>
+
+    }
+    
+    @if (selectedArrowNumber) {
+    <p class="arrow-score">Round Score: {{currentRoundScore}}</p>
+    }
+
+    <nav class="round-pagination" aria-label="Rundennavigation">
+        <button
+            type="button"
+            class="round-step"
+            aria-label="Vorherige Runde"
+            [disabled]="currentRound === 1"
+            (click)="goToRound(currentRound - 1)"
+        >&lsaquo;</button>
+        @for (round of visibleRoundPages; track round) {
+        <button
+            type="button"
+            class="round-page"
+            [class.active]="currentRound === round"
+            [attr.aria-current]="currentRound === round ? 'page' : null"
+            (click)="goToRound(round)"
+        >{{round}}</button>
+        }
+        <button
+            type="button"
+            class="round-step"
+            aria-label="Nächste Runde"
+            [disabled]="currentRound === roundCount"
+            (click)="goToRound(currentRound + 1)"
+        >&rsaquo;</button>
+    </nav>
+
+    <dialog #targetDialog class="target-dialog" aria-labelledby="target-dialog-title">
+        <h2 id="target-dialog-title">Trefferzone für Pfeil {{selectedArrowNumber}} wählen</h2>
+        <div class="archery-target" role="group" aria-label="Archery target scoring zones">
+            @for (zone of targetZones; track $index;) {
+            <button
+                type="button"
+                class="target-zone"
+                [style.width.%]="zone.diameter"
+                [style.height.%]="zone.diameter"
+                [style.background-color]="zone.color"
+                (click)="onTargetZoneClick(zone.zoneIndex)"
+            ></button>
+            }
+        </div>
+        <button type="button" class="close-target" (click)="targetDialog.close()">Schließen</button>
+    </dialog>
 </app-card>

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AppCard } from '../../shared/card/card';
 
 interface Parcours {
@@ -23,6 +24,8 @@ interface Archer {
   styleUrl: './setup.css',
 })
 export class Setup {
+  private router = inject(Router);
+
   // Später kommen die Parcours aus der Datenbank (über den Service)
   parcoursList: Parcours[] = [
     { id: 1, name: 'Waldparcours Traunstein', city: 'Traunstein', zip: '3632', animals: 12 },
@@ -96,7 +99,6 @@ export class Setup {
     if (!this.canPlay) {
       return;
     }
-    console.log('Play with:', { parcoursId: this.parcoursControl.value, archers: this.archers });
-    // Später: Runde speichern und zur nächsten Seite navigieren
+    this.router.navigate(['/setup/scorecard']);
   }
 }
