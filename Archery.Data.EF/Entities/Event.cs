@@ -14,6 +14,10 @@ public class Event : IAmIdentifiableById
 
     public int ArcheryTrailId { get; set; }
 
+    public ApplicationUser? CreatedByUser { get; set; }
+
+    public int? CreatedByUserId { get; set; }
+
     public DateTime Date { get; set; }
 
     public int Id { get; set; }
@@ -33,6 +37,11 @@ public class Event : IAmIdentifiableById
 
         public void Configure(EntityTypeBuilder<Event> builder)
         {
+            builder.HasOne(e => e.CreatedByUser)
+                   .WithMany(t => t.CreatedEvents)
+                   .HasForeignKey(e => e.CreatedByUserId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasOne(e => e.ArcheryTrail)
                    .WithMany(t => t.Events)
                    .HasForeignKey(e => e.ArcheryTrailId)

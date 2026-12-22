@@ -1,10 +1,14 @@
 ﻿using Archery.Data.EF.Entities;
+using Archery.Data.EF.Extensions;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 namespace Archery.Data.EF;
 
-public class ArcheryContext(DbContextOptions<ArcheryContext> options) : DbContext(options)
+public class ArcheryContext(DbContextOptions<ArcheryContext> options)
+    : IdentityDbContext<ApplicationUser, IdentityRole<int>, int>(options)
 {
     #region Public Properties
 
@@ -34,8 +38,15 @@ public class ArcheryContext(DbContextOptions<ArcheryContext> options) : DbContex
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // best way to have standardized table names
+        modelBuilder.ConfigureIdentityTableNames();
+
         // searches all IEntityTypeConfiguration<T> classes and gets configuration from there
-        => modelBuilder.ApplyConfigurationsFromAssembly(typeof(ArcheryContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ArcheryContext).Assembly);
+    }
 
     #endregion
 }

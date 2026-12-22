@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Archery.Data.EF.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +20,19 @@ public static class ServiceCollectionExtensions
                 connectionString,
                 ServerVersion.AutoDetect(connectionString))
                     .UseSnakeCaseNamingConvention());
+    }
+
+    public static IdentityBuilder AddArcheryIdentity(this IServiceCollection services)
+    {
+        return services.AddIdentityCore<ApplicationUser>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.Password.RequiredLength = 12;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+            })
+            .AddRoles<IdentityRole<int>>()
+            .AddEntityFrameworkStores<ArcheryContext>();
     }
 
     #endregion
