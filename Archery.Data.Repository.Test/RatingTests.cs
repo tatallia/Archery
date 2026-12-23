@@ -12,33 +12,37 @@ public sealed class RatingTests : RepositoryTestsBase
     #region Public Methods
 
     [Fact]
-    public async Task Migration_PreservesEveryPointValueAndScoreIdentityInBothDirections()
+    public async Task Migration_WithEmptyScores_RoundTripsSchemaAndSeedsRatings()
     {
+        // The migration renames the column without converting existing score values.
+        await Context.Database.ExecuteSqlRawAsync("DELETE FROM score;");
         var migrator = Context.GetService<IMigrator>();
         await migrator.MigrateAsync("20261209095218_Initial");
-        await Context.Database.ExecuteSqlRawAsync("DELETE FROM score;");
-        await Context.Database.ExecuteSqlRawAsync(
-            "INSERT INTO score (id, player_event_id, animal_number, points) VALUES " +
-            "(1, 1, 1, 20), (2, 1, 2, 18), (3, 1, 3, 16), (4, 1, 4, 14), (5, 1, 5, 12), " +
-            "(6, 1, 6, 10), (7, 1, 7, 8), (8, 1, 8, 6), (9, 1, 9, 4), (10, 1, 10, 0), (11, 1, 11, 20);");
-        var expectedPoints = new[] { 20, 18, 16, 14, 12, 10, 8, 6, 4, 0, 20 };
 
-        await migrator.MigrateAsync();
+        await migrator.MigrateAsync("20261216101728_NormalizeRating");
 
-        var scores = await Context.Scores.AsNoTracking().Include(score => score.Rating).OrderBy(score => score.Id).ToListAsync();
-        Assert.Equal(expectedPoints, scores.Select(score => score.Rating!.Points));
-        Assert.Equal(Enumerable.Range(1, 11), scores.Select(score => score.Id));
-        Assert.Equal(Enumerable.Range(1, 11), scores.Select(score => score.AnimalNumber));
-        Assert.All(scores, score => Assert.Equal(1, score.PlayerEventId));
-        Assert.Equal(scores[0].RatingId, scores[10].RatingId);
-        Assert.Equal(10, await Context.Ratings.CountAsync());
+        var ratings = await Context.Ratings.AsNoTracking().OrderBy(rating => rating.Id).ToListAsync();
+        Assert.Equal(Enumerable.Range(1, 10), ratings.Select(rating => rating.Id));
+        Assert.Equal([(20, 1), (18, 1), (16, 1), (14, 2), (12, 2), (10, 2), (8, 3), (6, 3), (4, 3), (0, 3)],
+            ratings.Select(rating => (rating.Points, rating.ArrowNumber)));
+        Assert.Empty(await Context.Scores.AsNoTracking().ToListAsync());
+        Assert.Equal(0, await Context.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS Value FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'score' AND column_name = 'points'").SingleAsync());
 
         await migrator.MigrateAsync("20261209095218_Initial");
 
-        Assert.Equal(expectedPoints, await Context.Database.SqlQueryRaw<int>("SELECT points AS Value FROM score ORDER BY id").ToListAsync());
-        Assert.Equal(Enumerable.Range(1, 11), await Context.Database.SqlQueryRaw<int>("SELECT id AS Value FROM score ORDER BY id").ToListAsync());
-        Assert.Equal(Enumerable.Range(1, 11), await Context.Database.SqlQueryRaw<int>("SELECT animal_number AS Value FROM score ORDER BY id").ToListAsync());
-        Assert.Equal(Enumerable.Repeat(1, 11), await Context.Database.SqlQueryRaw<int>("SELECT player_event_id AS Value FROM score ORDER BY id").ToListAsync());
+        Assert.Equal(0, await Context.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS Value FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'rating'").SingleAsync());
+        Assert.Equal(0, await Context.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS Value FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'score' AND column_name = 'rating_id'").SingleAsync());
+        await Context.Database.ExecuteSqlRawAsync(
+            "INSERT INTO score (id, player_event_id, animal_number, points) VALUES (1, 1, 1, 20);");
+        Assert.Equal(20, await Context.Database.SqlQueryRaw<int>("SELECT points AS Value FROM score WHERE id = 1").SingleAsync());
+        var exception = await Assert.ThrowsAsync<MySqlException>(() => Context.Database.ExecuteSqlRawAsync(
+            "INSERT INTO score (id, player_event_id, animal_number, points) VALUES (2, 1, 2, 3);"));
+        Assert.Contains(exception.Number, new[] { 3819, 4025 });
+        Assert.Contains("CK_Target_Points", exception.Message);
+        Assert.Equal(1, await Context.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM score").SingleAsync());
     }
 
     [Theory]

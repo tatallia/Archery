@@ -1,3 +1,4 @@
+using Archery.Data.EF.Entities;
 using Archery.Domain.Model.ArcheryTrail;
 using Archery.Domain.Model.Event;
 using Archery.Domain.Model.Player;
@@ -133,8 +134,8 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
         await Repository.DeleteAsync(1, CancellationToken.None);
 
         Context.ChangeTracker.Clear();
-        var events = await Repository.GetAllAsync(CancellationToken.None);
-        Assert.Equal(new[] { ExpectedEvents[1] }, events.Select(ToValues).ToArray());
+        var events = await Context.Events.AsNoTracking().ToListAsync();
+        Assert.Equal(new[] { ExpectedEvents[1] }, events.Select(item => (item.Id, item.Date, item.Name)).ToArray());
         var playerEventIds = await Context.PlayerEvents.OrderBy(item => item.Id).Select(item => item.Id).ToArrayAsync();
         Assert.Equal([6, 7, 8, 9], playerEventIds);
         Assert.Equal(96, await Context.Scores.CountAsync());
@@ -153,11 +154,45 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
     }
 
     [Fact]
-    public async Task GetAll_ReturnsAllEventsWithEveryField()
+    public async Task GetAll_ReturnsOnlyEventsCreatedByRequestedUser()
     {
-        var events = await Repository.GetAllAsync(CancellationToken.None);
+        var firstUser = new ApplicationUser { UserName = "first@example.com" };
+        var secondUser = new ApplicationUser { UserName = "second@example.com" };
+        var userWithoutEvents = new ApplicationUser { UserName = "empty@example.com" };
+        Context.Users.AddRange(firstUser, secondUser, userWithoutEvents);
 
-        Assert.Equal(ExpectedEvents, events.OrderBy(item => item.Id).Select(ToValues).ToArray());
+        var originalEvents = await Context.Events.OrderBy(item => item.Id).ToArrayAsync();
+        originalEvents[0].CreatedByUser = firstUser;
+        originalEvents[1].CreatedByUser = secondUser;
+        var anotherEvent = new Event
+        {
+            ArcheryTrailId = 1,
+            CreatedByUser = firstUser,
+            Date = new DateTime(2027, 1, 2),
+            Name = "Another event"
+        };
+        Context.Events.AddRange(anotherEvent, new Event
+        {
+            ArcheryTrailId = 1,
+            Date = new DateTime(2027, 1, 3),
+            Name = "Event without owner"
+        });
+        await Context.SaveChangesAsync();
+        var firstUserId = firstUser.Id;
+        var secondUserId = secondUser.Id;
+        var emptyUserId = userWithoutEvents.Id;
+        var anotherEventValues = (anotherEvent.Id, anotherEvent.Date, anotherEvent.Name);
+        Context.ChangeTracker.Clear();
+
+        var firstEvents = await Repository.GetAllAsync(firstUserId, CancellationToken.None);
+        var secondEvents = await Repository.GetAllAsync(secondUserId, CancellationToken.None);
+        var emptyEvents = await Repository.GetAllAsync(emptyUserId, CancellationToken.None);
+        var unknownUserEvents = await Repository.GetAllAsync(int.MaxValue, CancellationToken.None);
+
+        Assert.Equal(new[] { ExpectedEvents[0], anotherEventValues }, firstEvents.OrderBy(item => item.Id).Select(ToValues).ToArray());
+        Assert.Equal(new[] { ExpectedEvents[1] }, secondEvents.Select(ToValues).ToArray());
+        Assert.Empty(emptyEvents);
+        Assert.Empty(unknownUserEvents);
     }
 
     [Theory]
@@ -231,8 +266,8 @@ public sealed class EventRepositoryTests : RepositoryTestsBase
     private async Task AssertOriginalEventsAsync()
     {
         Context.ChangeTracker.Clear();
-        var events = await Repository.GetAllAsync(CancellationToken.None);
-        Assert.Equal(ExpectedEvents, events.OrderBy(item => item.Id).Select(ToValues).ToArray());
+        var events = await Context.Events.AsNoTracking().OrderBy(item => item.Id).ToListAsync();
+        Assert.Equal(ExpectedEvents, events.Select(item => (item.Id, item.Date, item.Name)).ToArray());
         Assert.Equal(9, await Context.PlayerEvents.CountAsync());
         Assert.Equal(246, await Context.Scores.CountAsync());
     }
