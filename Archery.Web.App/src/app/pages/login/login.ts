@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService, LoginData, RegisterData } from '../../services/auth';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -9,17 +10,19 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
-  // true = Tab "Anmelden", false = Tab "Registrieren"
+
   isLogin = true;
-  private router= inject(Router);
-  // Beim Anmelden reicht E-Mail ODER Benutzername, deshalb nur "required"
+  private router = inject(Router);
+  private authService = inject(AuthService);
+  errorMessage: string | null = null;
   loginForm = new FormGroup({
-    identifier: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required]),
   });
 
   registerForm = new FormGroup({
-    username: new FormControl('', [Validators.required]),
+    firstName: new FormControl('', [Validators.required]),
+    lastName: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
@@ -28,23 +31,28 @@ export class Login {
     if (this.loginForm.invalid) {
       return;
     }
-    const data = this.loginForm.value;
-    console.log('Login with:', data);
-    this.router.navigate(['/setup']);
-    // Später: this.authService.login(data)
+
+    this.authService.login(this.loginForm.value as LoginData).subscribe({
+      next: () => this.router.navigate(['/setup']),
+      error: () => (this.errorMessage = 'E-Mail oder Passwort falsch.'),
+    });
   }
 
   onRegister() {
     if (this.registerForm.invalid) {
       return;
     }
-    const data = this.registerForm.value;
-    console.log('Register with:', data);
-    this.router.navigate(['/setup']);
-    // Später: this.authService.register(data)
+
+    this.authService.register(this.registerForm.value as RegisterData).subscribe({
+      next: () => {
+        this.errorMessage = '';
+        this.isLogin = true;
+      },
+      error: () => (this.errorMessage = 'Registrierung fehlgeschlagen.'),
+    });
   }
 
   playAsGuest() {
-  this.router.navigate(['/setup']);
+    this.router.navigate(['/setup']);
   }
 }
