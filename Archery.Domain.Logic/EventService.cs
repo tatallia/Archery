@@ -14,8 +14,8 @@ public class EventService(IEventRepository repository) : IEventService
     public Task DeleteEventAsync(int id, CancellationToken cancellationToken)
         => repository.DeleteAsync(id, cancellationToken);
 
-    public Task<IReadOnlyList<EventChangeable>> GetAllEventsAsync(CancellationToken cancellationToken)
-        => repository.GetAllAsync(cancellationToken);
+    public Task<IReadOnlyList<EventChangeable>> GetAllEventsAsync(int userId, CancellationToken cancellationToken)
+        => repository.GetAllAsync(userId, cancellationToken);
 
     public Task<EventFull?> GetEventByIdAsync(int id, CancellationToken cancellationToken)
         => repository.GetByIdAsync(id, cancellationToken);

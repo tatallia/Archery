@@ -94,10 +94,11 @@ public class EventRepository(ArcheryContext context) : IEventRepository
         await context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<EventChangeable>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<EventChangeable>> GetAllAsync(int userId, CancellationToken cancellationToken)
         => await context.Events
             .AsNoTracking()
             .Include(e => e.PlayerEvents)
+            .Where(e => e.CreatedByUserId == userId)
             .Select(ToModel)
             .ToListAsync(cancellationToken);
 

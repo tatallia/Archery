@@ -10,7 +10,7 @@ public interface IEventService
 
     Task DeleteEventAsync(int id, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<EventChangeable>> GetAllEventsAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<EventChangeable>> GetAllEventsAsync(int userId, CancellationToken cancellationToken);
 
     Task<EventFull?> GetEventByIdAsync(int id, CancellationToken cancellationToken);
 

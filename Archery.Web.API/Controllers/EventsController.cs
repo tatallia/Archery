@@ -1,5 +1,7 @@
+using Archery.Data.EF.Entities;
 using Archery.Domain.Contract;
 using Archery.Domain.Model.Event;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
@@ -7,7 +9,9 @@ namespace Archery.Web.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class EventsController(IEventService service) : ControllerBase
+public class EventsController(IEventService service,
+                              UserManager<ApplicationUser> userManager)
+    : ControllerBase
 {
     #region Public Methods
 
@@ -59,7 +63,16 @@ public class EventsController(IEventService service) : ControllerBase
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<EventChangeable>>> GetEvents(CancellationToken cancellationToken)
-        => Ok(await service.GetAllEventsAsync(cancellationToken));
+    {
+        var user = await userManager.GetUserAsync(User);
+
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        return Ok(await service.GetAllEventsAsync(user.Id, cancellationToken));
+    }
 
     [HttpPut("{id:int}")]
     public async Task<ActionResult<EventChangeable>> UpdateEvent([Range(1, int.MaxValue)] int id, EventChangeable eventToUpdate, CancellationToken cancellationToken)
